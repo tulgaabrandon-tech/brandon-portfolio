@@ -1,9 +1,13 @@
-"""Build static Geologica instances from the variable master.
+"""Build the fonts the templates may use into build/fonts (generated, not committed).
 
-Typst selects fonts by family, weight and style, so each variable-axis voice
-(the Sharp axis) is cut into its own static family. It is still one typeface:
-Geologica. Output goes to build/fonts (generated, not committed).
+Geologica: static instances cut from the variable master. Typst selects fonts by
+family, weight and style, so each variable-axis voice (the Sharp axis) is cut into
+its own static family. It is still one typeface.
+
+Architects Daughter: the handwritten accent face, copied as is. Latin only, so it
+never carries Mongolian text (QA enforces this).
 """
+import shutil
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -11,6 +15,8 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parents[1]
 VF = ROOT / "assets/fonts/geologica/Geologica-VF.ttf"
 OUT = ROOT / "build/fonts"
+ACCENT = ROOT / "assets/fonts/architects-daughter/ArchitectsDaughter-Regular.ttf"
+ALLOWED = ("Geologica", "ArchitectsDaughter")   # PostScript name prefixes QA accepts
 
 WEIGHTS = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular",
            500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
@@ -43,6 +49,7 @@ def build():
             rename(f, family, style)
             f["OS/2"].usWeightClass = w
             f.save(target)
+    shutil.copy2(ACCENT, OUT / ACCENT.name)
     return OUT
 
 

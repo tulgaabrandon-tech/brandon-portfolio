@@ -1,0 +1,21 @@
+# Added from the CEO brief (item 5). No material yet.
+name: { en: "Brown Heart" }
+client: "VIDAN"
+context: { en: "Mongolian vegetable and food producer, in business since 2008." }
+category: campaign
+services: null
+year: null
+case: { challenge: null, insight: null, idea: null, result: null }
+films:
+  - { title: { en: "Brown Heart" }, url: "https://www.facebook.com/reel/2397298267418369" }   # brief: "example link"; confirm this is the one to use
+needed:
+  - "Case text: challenge, insight, idea, result"
+  - "Images: key visuals or film stills"
+  - "Confirm the film link (the brief calls it an example)"
+gallery: []
+source_pdf: null
+priority: 88
+status: review
+layout:
+  - layout: case
+    images: []

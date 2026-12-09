@@ -1,0 +1,30 @@
+# CEO brief item 18: Durvun Ulzii, CACI, EFS and Ready merged into one grid page.
+# Images live in their own folders (durvun-ulzii, ready, caci, efs).
+# Excluded for Lorem ipsum / example@example.com: CACI letterhead, EFS stationery.
+name: { en: "Brand identities" }
+client: null
+context: null
+category: identity
+services: [Branding]
+year: null
+groups:
+  - { name: "Durvun Ulzii Agro", note: { en: "Food production and trade" }, images: [../durvun-ulzii/assets/field.jpg, ../durvun-ulzii/assets/cards.jpg] }
+  - { name: "Ready", note: { en: "Ready-to-cook meat" }, images: [../ready/assets/beef-tray.jpg, ../ready/assets/apron.jpg] }
+  - { name: "CACI", note: { en: "Central Asian Central Investment" }, images: [../caci/assets/banners.jpg, ../caci/assets/building.jpg] }
+  - { name: "EFS", note: { en: "Express Finance Service" }, images: [../efs/assets/billboard.jpg, ../efs/assets/icon.jpg] }
+gallery:
+  - ../durvun-ulzii/assets/field.jpg
+  - ../durvun-ulzii/assets/cards.jpg
+  - ../ready/assets/beef-tray.jpg
+  - ../ready/assets/apron.jpg
+  - ../caci/assets/banners.jpg
+  - ../caci/assets/building.jpg
+  - ../efs/assets/billboard.jpg
+  - ../efs/assets/icon.jpg
+needed:
+  - "Confirm the one-line note under each name"
+source_pdf: reference/portfolio-2611.pdf
+priority: 60
+status: review
+layout:
+  - layout: brands

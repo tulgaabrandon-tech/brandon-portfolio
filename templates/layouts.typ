@@ -17,9 +17,9 @@
   at(M, M + rel(0.06), block(width: span(4), label(fill: white, meta.join(linebreak()))))
   if get(p, "prepared_for") != none {
     at(M, M + rel(0.16), block(width: span(4), {
-      label(fill: white)[Prepared for]
+      label(fill: white, get(p, "prepared_label", d: "Prepared for"))
       linebreak()
-      text(font: sans, size: 13pt, weight: 700, fill: white, p.prepared_for)
+      hand(p.prepared_for, size: 20pt, fill: white)
     }))
   }
   if get(p, "slogan") != none {
@@ -36,8 +36,15 @@
   let h = rel(0.42)
   at(M, H - M - h, frame(span(6), h, align(bottom, display(p.headline, size: rel(0.09))), id: "intro headline"))
   if get(p, "body") != none {
-    at(cx(7), M, frame(span(5), H - 2 * M - 6mm,
-      body(size: 15pt, weight: 200, paras(p.body)), id: "intro body"))
+    at(cx(7), M, frame(span(5), H - 2 * M - 6mm, {
+      body(size: 13pt, weight: 200, paras(p.body))
+      if get(p, "items") != none and p.items.len() > 0 {
+        v(7mm)
+        text(font: sans, size: 7pt, weight: 700, fill: red, p.items_label)
+        v(2mm, weak: true)
+        body(size: 10pt, weight: 600, p.items.join(linebreak()))
+      }
+    }, id: "intro body"))
   }
   folio()
 }
@@ -239,4 +246,249 @@
   cover: cover, intro: intro, capabilities: capabilities, section: section,
   opener: opener, info: info, full: full, pair: pair, trio: trio, row: row,
   framed: framed, text: textpage, clients: clients, contact: contact, closing: closing,
+)
+
+// =====================================================================================
+// Case system (Dentsu edition and later): one title font, one fixed position for the
+// title and text on every case page. Text column = columns 1 to 4; images to the right.
+// =====================================================================================
+#let case-text-w = span(4)
+#let case-top = (
+  meta: M, title: M + 6mm, ctx: M + 33mm, services: M + 45mm, blocks: M + 55mm,
+)
+#let case-title(t) = display(t, size: 30pt, leading: 0.22em)
+
+#let case-head(p) = {
+  let meta = (get(p, "no"), get(p, "client")).filter(x => x != none)
+  at(M, case-top.meta, {
+    if get(p, "no") != none { num(size: 7pt, fill: red, p.no); h(3mm) }
+    if get(p, "client") != none { label(p.client) }
+  })
+  at(M, case-top.title, frame(case-text-w, 26mm, case-title(p.name), id: "case title"))
+  at(M, case-top.ctx, frame(case-text-w, 11mm,
+    if get(p, "context") != none { body(size: 9.5pt, weight: 500, p.context) } else { needed("one line on who the client is") },
+    id: "case context"))
+  at(M, case-top.services, frame(case-text-w, 6mm,
+    if get(p, "services") != none { label(fill: mid, D.labels.services + ":  " + p.services) } else { needed("services") },
+    id: "case services"))
+}
+
+#let case(p) = {
+  ground("white")
+  case-head(p)
+  let has-film = get(p, "film") != none
+  let tb = if has-film { H - M - 23mm } else { H - M - 6mm }
+  at(M, case-top.blocks, frame(case-text-w, tb - case-top.blocks, {
+    for b in p.blocks {
+      text(font: sans, size: 7pt, weight: 700, fill: red, b.label)
+      v(1.2mm, weak: true)
+      if b.label == p.blocks.last().label and get(p, "highlight") != none {
+        grid(columns: (auto, 1fr), column-gutter: 3mm, align: (left + bottom, left + bottom),
+          num(size: 30pt, weight: 900, fill: red, p.highlight.figure),
+          pad(bottom: 1.6mm, body(size: 8pt, weight: 600, p.highlight.label)))
+        v(1.6mm, weak: true)
+      }
+      if b.text != none { body(size: 8.5pt, b.text) } else { needed(lower(b.label)) }
+      if b.label == p.blocks.last().label and get(p, "result_vague", d: false) and D.draft {
+        v(1.2mm, weak: true)
+        needed("a concrete result: a number, a client quote or a specific outcome")
+      }
+      v(4mm, weak: true)
+    }
+  }, id: "case text"))
+  if has-film { at(M, H - M - 19mm, block(width: case-text-w, film-block(p.film))) }
+  if p.tiles.len() > 0 {
+    for (i, t) in p.tiles.enumerate() { tile(t, id: "case tile " + str(i + 1)) }
+  } else {
+    let a = p.area
+    at(a.x * 1mm, a.y * 1mm, rect(width: a.w * 1mm, height: a.h * 1mm, fill: rgb("#F2F1EE"),
+      align(center + horizon, needed("images or film stills"))))
+  }
+  folio(running: none)
+}
+
+// Posters and content: label at the case title position, handwritten caption, mosaic.
+#let wall(p) = {
+  ground("white")
+  at(M, case-top.meta, {
+    if get(p, "no") != none { num(size: 7pt, fill: red, p.no); h(3mm) }
+    label((get(p, "client"), p.name).filter(x => x != none).join("  /  "))
+  })
+  if get(p, "caption") != none {
+    at(M, case-top.title, block(width: W - 2 * M, hand(p.caption, size: 22pt)))
+  }
+  for (i, t) in p.tiles.enumerate() { tile(t, id: "wall tile " + str(i + 1)) }
+  folio()
+}
+
+// Small identities on one grid page.
+#let brands(p) = {
+  ground("white")
+  at(M, case-top.meta, {
+    if get(p, "no") != none { num(size: 7pt, fill: red, p.no); h(3mm) }
+    label(D.labels.services + ":  Branding")
+  })
+  at(M, case-top.title, frame(W - 2 * M, 26mm, case-title(p.name), id: "brands title"))
+  for g in p.groups {
+    at(g.x * 1mm, p.top * 1mm - 13mm, block(width: g.w * 1mm, {
+      text(font: sans, size: 11pt, weight: 800, fill: ink, g.name)
+      if g.note != none { linebreak(); label(fill: mid, g.note) }
+    }))
+    for (i, t) in g.tiles.enumerate() { tile(t, id: g.name + " " + str(i + 1)) }
+  }
+  folio()
+}
+
+// ---- Awards ----------------------------------------------------------------------------
+#let awards(p) = {
+  ground("black")
+  at(M, case-top.meta, logo("mark", variant: "red", height: 9mm))
+  at(M, case-top.title + 6mm, display(p.title, size: 30pt, fill: white))
+  let y0 = H * 0.36
+  let rh = (H - y0 - M - 6mm) / p.items.len()
+  for (i, a) in p.items.enumerate() {
+    let y = y0 + i * rh
+    at(M, y, line(length: W - 2 * M, stroke: 0.5pt + white.transparentize(70%)))
+    at(M, y + 4mm, num(size: 22pt, weight: 300, fill: white, a.year))
+    at(cx(3), y + 3mm, display(a.name, size: 24pt, fill: white))
+    at(cx(9), y + 5mm, block(width: span(3), text(font: sans, size: 13pt,
+      weight: if a.win { 800 } else { 400 }, fill: if a.win { red } else { white }, a.result)))
+  }
+  folio(fill: white)
+}
+
+// ---- Showreel ----------------------------------------------------------------------------
+#let showreel(p) = {
+  ground("black")
+  at(M, case-top.meta, label(fill: white, p.title))
+  let f = p.film
+  at(M, H * 0.3, hand(p.watch, size: 46pt, fill: white))
+  if f != none and f.url != none {
+    at(W - M - 60mm, H * 0.28, link(f.url, play-icon(d: 60mm)))
+    at(M, H - M - 30mm, block(width: span(6), film-block(f, fill: white, qr-size: 24mm)))
+  } else {
+    at(M, H - M - 22mm, needed("showreel link (unlisted YouTube or Vimeo recommended)", fill: white))
+  }
+  folio(fill: white)
+}
+
+// ---- The one handwritten divider -----------------------------------------------------------
+#let divider(p) = {
+  ground("black")
+  at(M, M, logo("lockup", variant: "white", height: 14mm))
+  at(M - 2mm, H * 0.42, block(width: W, hand(p.text, size: 110pt)))
+  folio(fill: white)
+}
+
+// ---- How we work ------------------------------------------------------------------------------
+#let howwework(p) = {
+  ground("white")
+  at(M, case-top.meta, logo("mark", height: 9mm))
+  at(M, case-top.title + 6mm, frame(span(6), 26mm, case-title(p.title), id: "hww title"))
+  let y = H * 0.38
+  let col(n, lab, content) = at(cx(n), y, frame(span(3), H - y - M - 6mm, {
+    text(font: sans, size: 7pt, weight: 700, fill: red, lab)
+    v(2.5mm, weak: true)
+    content
+  }, id: "hww " + lab))
+  col(0, p.team_label, {
+    if p.team_size != none { num(size: 34pt, weight: 900, str(p.team_size)); v(1mm) } else { needed("team size"); v(2mm) }
+    if p.roles != none { body(size: 9pt, p.roles.map(r => if type(r) == dictionary { str(r.count) + "  " + r.role } else { r }).join(linebreak())) } else { needed("roles") }
+  })
+  col(3, p.process_label, {
+    if p.process != none {
+      for (i, s) in p.process.enumerate() {
+        grid(columns: (7mm, 1fr), num(size: 8pt, fill: red, "0" + str(i + 1)), body(size: 9pt, weight: 500, s))
+        v(2mm, weak: true)
+      }
+    } else { needed("the steps we follow") }
+  })
+  col(6, p.turnaround_label, if p.turnaround != none { body(size: 9pt, p.turnaround) } else { needed("typical turnaround") })
+  col(9, p.tz_label, {
+    num(size: 34pt, weight: 900, "UTC+8")
+    v(1mm)
+    hand("one hour behind Tokyo", size: 15pt)
+    v(3mm)
+    if p.time_zone != none { body(size: 9pt, p.time_zone) }
+  })
+  folio()
+}
+
+// ---- Clients: one-colour logos, international first --------------------------------------------
+#let clients2(p) = {
+  ground("white")
+  at(M, case-top.meta, logo("mark", height: 9mm))
+  at(M, case-top.title + 6mm, case-title(p.title))
+  let ncol = 9
+  let cw = (W - 2 * M) / ncol
+  let ch = 14mm
+  let y = H * 0.27
+  for g in p.groups {
+    at(M, y, label(fill: mid, g.label))
+    y += 5mm
+    for (i, c) in g.items.enumerate() {
+      let x = M + calc.rem(i, ncol) * cw
+      let yy = y + calc.floor(i / ncol) * ch
+      let cell = if "logo" in c {
+        let r = c.logo.w / c.logo.h
+        let area = 130.0
+        let lw = calc.min(calc.sqrt(area * r), cw / 1mm * 0.72)
+        let lh = calc.min(lw / r, ch / 1mm * 0.62)
+        let lw = lh * r
+        image(c.logo.src, width: lw * 1mm, height: lh * 1mm)
+      } else {
+        text(font: sans, size: 10pt, weight: 800, fill: ink, c.name)
+      }
+      at(x, yy, box(width: cw, height: ch, align(center + horizon, cell)))
+    }
+    y += calc.ceil(g.items.len() / ncol) * ch + 5mm
+  }
+  folio()
+}
+
+// ---- Contact: final page ----------------------------------------------------------------------------
+#let contact2(p) = {
+  ground("red")
+  at(M, M, logo("lockup", variant: "white", height: 14mm))
+  at(M, H * 0.3, display(p.title, size: 44pt, fill: white))
+  if get(p, "slogan") != none { at(M, H * 0.3 + 20mm, hand(p.slogan, size: 22pt, fill: white)) }
+  let n = p.lines.len()
+  at(M, H * 0.66, block(width: W - 2 * M, grid(columns: (1fr,) * n, column-gutter: G,
+    ..p.lines.map(l => {
+      label(fill: white, l.label); v(1.5mm)
+      if l.value != none {
+        let v = text(font: sans, size: 13pt, weight: 600, fill: white, l.value)
+        if l.label == "Email" { link("mailto:" + l.value, v) }
+        else if l.label == "Web" { link("https://" + l.value, v) }
+        else { v }
+      } else { needed(lower(l.label), fill: white) }
+    }))))
+  if get(p, "city") != none { at(M, H - M - 4mm, label(fill: white, p.city)) }
+  folio(fill: white)
+}
+
+// ---- Draft only: everything still missing, by page -------------------------------------------------
+#let openitems(p) = {
+  ground("white")
+  at(M, case-top.meta, label(fill: red, D.labels.draft))
+  at(M, case-top.title, display(p.title, size: 24pt))
+  let cw = (W - 2 * M - 2 * 6mm) / 3
+  for (k, col) in p.columns.enumerate() {
+    at(M + k * (cw + 6mm), M + 22mm, frame(cw, H - 2 * M - 28mm, {
+      for g in col {
+        block(breakable: false, {
+          text(font: sans, size: 7.5pt, weight: 700, fill: ink)[p#g.page  #g.what]
+          v(1mm, weak: true)
+          for it in g.items { text(font: sans, size: 7pt, weight: 300, fill: ink)[• #it]; linebreak() }
+        })
+        v(2.5mm, weak: true)
+      }
+    }, id: "open items " + str(k + 1)))
+  }
+  folio()
+}
+
+#let LAYOUTS = LAYOUTS + (
+  case: case, wall: wall, brands: brands, awards: awards, showreel: showreel, divider: divider,
+  howwework: howwework, clients: clients2, contact: contact2, openitems: openitems,
 )

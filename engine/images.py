@@ -10,7 +10,7 @@ import hashlib
 import io
 from pathlib import Path
 
-from PIL import Image, ImageCms, ImageOps, ImageStat
+from PIL import Image, ImageCms, ImageFilter, ImageOps, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build/images"
@@ -23,12 +23,12 @@ SRGB = ImageCms.createProfile("sRGB")
 Image.MAX_IMAGE_PIXELS = 400_000_000
 
 
-def _key(path: Path, quality: str, long_px: int) -> str:
+def _key(path: Path, quality: str, long_px: int, extra: str = "") -> str:
     h = hashlib.sha1()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
-    h.update(f"{quality}:{long_px}:v1".encode())
+    h.update(f"{quality}:{long_px}:{extra}:v1".encode())
     return h.hexdigest()[:20]
 
 
@@ -55,11 +55,25 @@ def lower_left_luminance(im: Image.Image) -> float:
     return round(ImageStat.Stat(box).mean[0] / 255, 3)
 
 
-def derive(path: Path, quality: str, page_long_mm: float, placeholder: bool = False) -> dict:
+def redact(im: Image.Image, boxes: list) -> Image.Image:
+    w, h = im.size
+    for x0, y0, x1, y1 in boxes:
+        box = (int(x0 * w), int(y0 * h), int(x1 * w + 0.999), int(y1 * h + 0.999))
+        region = im.crop(box)
+        bw, bh = region.size
+        cell = max(4, bh // 3)
+        small = region.resize((max(1, bw // cell), max(1, bh // cell)), Image.BILINEAR)
+        region = small.resize((bw, bh), Image.NEAREST).filter(ImageFilter.GaussianBlur(cell / 2))
+        im.paste(region, box)
+    return im
+
+
+def derive(path: Path, quality: str, page_long_mm: float, placeholder: bool = False,
+           redact_boxes: list | None = None) -> dict:
     prof = PROFILES[quality]
     long_px = int(page_long_mm / 25.4 * prof["ppi"])
     CACHE.mkdir(parents=True, exist_ok=True)
-    key = _key(path, quality, long_px)
+    key = _key(path, quality, long_px, repr(redact_boxes or ""))
     with Image.open(path) as src:
         src = ImageOps.exif_transpose(src)
         ow, oh = src.size
@@ -68,6 +82,8 @@ def derive(path: Path, quality: str, page_long_mm: float, placeholder: bool = Fa
         out = CACHE / f"{key}{ext}"
         if not out.exists():
             im = _to_srgb(src)
+            if redact_boxes:
+                im = redact(im.copy(), redact_boxes)
             if max(im.size) > long_px:
                 im.thumbnail((long_px, long_px), Image.LANCZOS)
             if has_alpha:
@@ -82,5 +98,5 @@ def derive(path: Path, quality: str, page_long_mm: float, placeholder: bool = Fa
         "src": "/" + out.relative_to(ROOT).as_posix(),
         "w": w, "h": h, "orig_w": ow, "orig_h": oh,
         "orig": path.relative_to(ROOT).as_posix(),
-        "lum": lum, "placeholder": placeholder,
+        "lum": lum, "placeholder": placeholder, "redacted": bool(redact_boxes),
     }

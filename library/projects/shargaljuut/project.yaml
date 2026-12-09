@@ -1,0 +1,21 @@
+# Case from the CEO brief (item 9). No material yet.
+name: { en: "Shargaljuut" }
+client: "Shargaljuut"
+context: null
+category: campaign
+services: null
+year: null
+case: { challenge: null, insight: null, idea: null, result: null }
+films:
+  - { title: { en: "Shargaljuut TVC" }, url: "https://www.facebook.com/reel/1018290124618095" }
+needed:
+  - "Context line: who the client is"
+  - "Case text: challenge, insight, idea, result"
+  - "Images: key visuals or TVC stills"
+gallery: []
+source_pdf: null
+priority: 74
+status: review
+layout:
+  - layout: case
+    images: []

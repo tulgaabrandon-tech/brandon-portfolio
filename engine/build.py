@@ -16,7 +16,7 @@ from pathlib import Path
 
 import typst
 
-from . import fonts, images, library, plan, qa
+from . import compose, fonts, images, library, logos, plan, qa
 from .library import ROOT, load_yaml, text
 
 
@@ -28,7 +28,7 @@ def format_spec(edition: dict) -> dict:
     return fmt
 
 
-def section_pages(edition, agency, clients, labels, lang, warnings, today):
+def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=None):
     """Pages that are not projects, in edition order. 'selected-work' is a marker."""
     pages, n_section = [], 0
     for s in edition["sections"]:
@@ -37,7 +37,8 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today):
                           "slogan": text(agency.get("slogan_display") or agency.get("slogan"), lang),
                           "title": f"{edition.get('title', 'Portfolio')} {today.year}",
                           "city": text(agency.get("city"), lang),
-                          "prepared_for": edition.get("prepared_for")})
+                          "prepared_for": edition.get("prepared_for"),
+                          "prepared_label": labels["prepared_for"]})
         elif s == "intro":
             paras = text(agency.get("intro", {}).get("body"), lang)
             if not paras:
@@ -46,7 +47,36 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today):
             if lang != "en" and not (agency["intro"]["body"] or {}).get(lang):
                 warnings.append(f"intro: no {lang} text, English used")
             pages.append({"layout": "intro", "headline": agency.get("name"), "body": paras,
-                          "label": labels["about"]})
+                          "label": labels["about"], "items_label": labels["capabilities"],
+                          "items": [text(c, lang) for c in agency.get("capabilities") or []]})
+        elif s == "awards":
+            aw = agency.get("awards") or []
+            if not aw:
+                warnings.append("awards skipped: none in library/agency.yaml")
+                continue
+            pages.append({"layout": "awards", "title": labels["awards"],
+                          "items": [{"year": str(a["year"]), "name": a["name"],
+                                     "result": text(a.get("result"), lang), "win": bool(a.get("win"))}
+                                    for a in aw]})
+        elif s == "showreel":
+            r = agency.get("showreel") or {}
+            pages.append({"layout": "showreel", "title": labels["showreel"], "watch": labels["watch_reel"],
+                          "film": compose.film(r, text(r.get("title"), lang)),
+                          "needed_items": [] if r.get("url") else ["Showreel link, ideally unlisted YouTube or Vimeo"]})
+        elif s == "divider":
+            pages.append({"layout": "divider", "text": edition.get("divider_text") or labels["selected_work"]})
+        elif s == "how-we-work":
+            hw = agency.get("how_we_work") or {}
+            team = hw.get("team") or {}
+            pages.append({"layout": "howwework", "title": labels["how_we_work"],
+                          "team_label": labels["team"], "process_label": labels["process"],
+                          "turnaround_label": labels["turnaround"], "tz_label": labels["time_zone"],
+                          "team_size": team.get("size"), "roles": team.get("roles"),
+                          "process": hw.get("process"), "turnaround": text(hw.get("turnaround"), lang),
+                          "time_zone": text(hw.get("time_zone"), lang),
+                          "needed_items": [n for n, v in (("Team size", team.get("size")), ("Team roles", team.get("roles")),
+                                                          ("Process steps", hw.get("process")),
+                                                          ("Typical turnaround", hw.get("turnaround"))) if not v]})
         elif s == "capabilities":
             items = [text(c, lang) for c in agency.get("capabilities") or []]
             if not items:
@@ -54,26 +84,45 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today):
                 continue
             pages.append({"layout": "capabilities", "label": labels["capabilities"], "items": items})
         elif s == "selected-work":
-            n_section += 1
-            pages.append({"layout": "section", "no": f"{n_section:02d}",
-                          "title": labels["selected_work"], "ground": "red"})
+            if "divider" not in edition["sections"]:   # the divider already opens the work
+                n_section += 1
+                pages.append({"layout": "section", "no": f"{n_section:02d}",
+                              "title": labels["selected_work"], "ground": "red"})
             pages.append({"layout": "@projects"})
         elif s == "clients":
-            names = [c["name"] for c in clients]
-            if not names:
+            if not clients:
                 warnings.append("clients skipped: library/clients.yaml is empty")
                 continue
-            pages.append({"layout": "clients", "label": labels["clients"],
-                          "title": labels["clients"], "names": names})
+            groups = {"international": [], "local": []}
+            small_logos = []
+            for c in clients:
+                rec = {"name": c["name"]}
+                if c.get("logo"):
+                    rec["logo"] = logos.mono(library.LIB / "clients/logos" / c["logo"], c.get("mode", "ink"))
+                    if rec["logo"]["small"]:
+                        small_logos.append(c["name"])
+                else:
+                    warnings.append(f"clients: {c['name']} has no logo, set in type")
+                groups["international" if c.get("international") else "local"].append(rec)
+            if small_logos:
+                warnings.append(f"clients: {len(small_logos)} logos are small rasters lifted from the old "
+                                f"portfolio, replace with vector files ({', '.join(small_logos)})")
+            pages.append({"layout": "clients", "title": labels["clients"],
+                          "groups": [{"label": labels[k], "items": v} for k, v in groups.items() if v]})
         elif s == "contact":
             c = agency.get("contact") or {}
-            lines = []
-            for key, lab in (("website", "web"), ("email", "email"), ("phone", "phone"), ("address", "address")):
-                if c.get(key):
-                    lines.append((labels[lab], c[key]))
-            if agency.get("city"):
-                lines.append((labels["city"], text(agency["city"], lang)))
-            pages.append({"layout": "contact", "title": labels["contact"], "lines": lines[:4]})
+            lines, needed = [], []
+            person = c.get("person")
+            for key, lab in (("person", "person"), ("email", "email"), ("phone", "phone"), ("website", "web")):
+                v = c.get(key)
+                if key == "person" and v:
+                    v = f"{v['name']}, {v['role']}" if v.get("role") else v["name"]
+                lines.append({"label": labels[lab], "value": v})
+                if not v:
+                    needed.append({"person": "Named contact person", "email": "Email address"}.get(key, key))
+            pages.append({"layout": "contact", "title": labels["contact"], "lines": lines,
+                          "slogan": text(agency.get("slogan"), lang),
+                          "city": text(agency.get("city"), lang), "needed_items": needed})
         elif s == "closing":
             pages.append({"layout": "closing", "slogan": text(agency.get("slogan"), lang)})
         else:
@@ -97,8 +146,9 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     if errors:
         raise SystemExit("library errors:\n  " + "\n  ".join(errors))
     for p in chosen:
-        if p.missing:
-            warnings.append(f"{p.id}: missing {', '.join(p.missing)}")
+        gaps = [m for m in p.missing if not (p.data.get("case") is not None and m in ("summary", "credits", "year"))]
+        if gaps:
+            warnings.append(f"{p.id}: missing {', '.join(gaps)}")
     if not chosen:
         warnings.append("no projects match this edition")
 
@@ -115,7 +165,7 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     fonts.build()
     page_long = max(fmt["width_mm"], fmt["height_mm"]) + 2 * fmt["bleed_mm"]
     pages = []
-    planned = section_pages(edition, agency, clients, labels, lang, warnings, today)
+    planned = section_pages(edition, agency, clients, labels, lang, warnings, today, fmt)
     if not chosen:   # no work to show: drop the Selected work opener too
         planned = [pg for i, pg in enumerate(planned)
                    if pg["layout"] != "@projects"
@@ -128,21 +178,41 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
         for i, p in enumerate(chosen, 1):
             derived = {}
             for entry in p.images():
-                rec = images.derive(p.file(entry["file"]), edition["quality"], page_long,
-                                    placeholder=p.status == "example")
+                rec = images.derive(p.file(entry["file"]).resolve(), edition["quality"], page_long,
+                                    placeholder=p.status == "example", redact_boxes=entry.get("redact"))
                 rec["caption"] = text(entry.get("caption"), lang)
                 for k in ("fit", "ground"):
                     if entry.get(k):
                         rec[k] = entry[k]
                 derived[entry["file"]] = rec
             pages += plan.plan_project(p, derived, f"{i:02d}", lang, labels,
-                                       edition["projects"].get("max_pages_per_project") or 8)
+                                       edition["projects"].get("max_pages_per_project") or 8, fmt)
 
+    draft = bool(edition.get("draft"))
+    open_items = [{"page": n, "what": pg.get("name") or pg.get("title") or pg["layout"], "items": pg["needed_items"]}
+                  for n, pg in enumerate(pages, 1) if pg.get("needed_items")]
+    if draft and open_items:   # appendix: three columns per page, split so each fits
+        cols, col, size = [], [], 0
+        for g in open_items:
+            n = len(g["items"]) + 1.8
+            if size + n > 25 and col:
+                cols.append(col)
+                col, size = [], 0
+            col.append(g)
+            size += n
+        cols.append(col)
+        for k in range(0, len(cols), 3):
+            pages.append({"layout": "openitems", "title": labels["open_items"], "columns": cols[k:k + 3]})
+    elif open_items:
+        raise SystemExit("final edition still has open items:\n  " + "\n  ".join(
+            f"p{g['page']} {g['what']}: {'; '.join(g['items'])}" for g in open_items))
     name = edition["name"]
     work = ROOT / "build" / name
     work.mkdir(parents=True, exist_ok=True)
     data = {"title": f"BrandOn Creative House: {edition.get('title', 'Portfolio')}",
-            "lang": lang, "numbering": edition["numbering"],
+            "lang": lang, "numbering": edition["numbering"], "draft": draft,
+            "labels": {"needed": labels["needed"], "draft": labels["draft"], "watch": labels["watch"],
+                       "services": labels["case"]["services"]},
             "format": fmt, "pages": pages}
     data_path = work / "data.json"
     data_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -153,8 +223,11 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     compile_args = dict(root=str(ROOT), font_paths=[str(ROOT / "build/fonts")],
                         ignore_system_fonts=True,
                         sys_inputs={"data": "/" + data_path.relative_to(ROOT).as_posix()})
-    typst.compile(str(ROOT / "templates/main.typ"), output=str(pdf),
-                  timestamp=int(dt.datetime.combine(today, dt.time()).timestamp()), **compile_args)
+    try:
+        typst.compile(str(ROOT / "templates/main.typ"), output=str(pdf),
+                      timestamp=int(dt.datetime.combine(today, dt.time()).timestamp()), **compile_args)
+    except typst.TypstError as e:
+        raise SystemExit(f"typst: {e.diagnostic}")
     print(f"built {pdf.relative_to(ROOT)}  ({len(pages)} pages, {len(chosen)} projects)")
     for w in warnings:
         print("  note:", w)

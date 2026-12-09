@@ -1,0 +1,44 @@
+# Application portfolio for Dentsu Japan (CEO brief, December 2026). English only.
+# draft: true shows every missing fact as a red "Needed" note and marks pages DRAFT.
+# Set draft: false for the version that is sent: the build then fails while any
+# "Needed" item is left.
+title: Portfolio
+prepared_for: Dentsu Japan
+language: en
+format: screen-16x9          # read on screen; 16:9 matches the current portfolio
+quality: screen
+cover: red
+numbering: true
+draft: true
+include_examples: false
+
+sections:
+  - cover
+  - intro
+  - awards
+  - showreel
+  - divider                  # the one handwritten divider (brief item 16)
+  - selected-work
+  - clients
+  - how-we-work
+  - contact
+
+divider_text: "Selected work"
+
+projects:
+  status: [review, approved]
+  ids:                       # brief order: Pizza Hut first
+    - pizza-hut-crafted-flatzz
+    - mobicom-30
+    - mobicom-content
+    - vidan
+    - vidan-save-the-pig
+    - vidan-brown-heart
+    - hairan
+    - milkman
+    - apu-dairy
+    - shargaljuut
+    - better-mongolia
+    - pinuta
+    - brand-identities
+  max_pages_per_project: 3

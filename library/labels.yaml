@@ -17,6 +17,22 @@ en:
   phone: Phone
   address: Address
   city: City
+  awards: Awards
+  showreel: Showreel
+  watch: Watch the film
+  watch_reel: Watch our showreel
+  how_we_work: How we work
+  team: Team
+  process: Process
+  turnaround: Turnaround
+  time_zone: Time zone
+  international: International
+  local: Mongolia
+  person: Contact
+  needed: Needed
+  open_items: Open items before sending
+  draft: DRAFT
+  case: { challenge: Challenge, insight: Insight, solution: Solution, result: Result, services: Services }
   categories:
     branding: Branding
     identity: Brand identity
@@ -46,6 +62,22 @@ mn:
   phone: Утас
   address: Хаяг
   city: Хот
+  awards: Шагнал
+  showreel: Шоурийл
+  watch: Видеог үзэх
+  watch_reel: Шоурийл үзэх
+  how_we_work: Бидний ажлын арга
+  team: Баг
+  process: Ажлын явц
+  turnaround: Хугацаа
+  time_zone: Цагийн бүс
+  international: Олон улсын
+  local: Монгол
+  person: Холбогдох хүн
+  needed: Дутуу
+  open_items: Илгээхээс өмнө нөхөх зүйлс
+  draft: НООРОГ
+  case: { challenge: Асуудал, insight: Insight, solution: Шийдэл, result: Үр дүн, services: Үйлчилгээ }
   categories:
     branding: Брэндинг
     identity: Брэнд айдентити

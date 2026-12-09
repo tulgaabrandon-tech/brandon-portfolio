@@ -1,0 +1,32 @@
+# Source: reference/portfolio-2611.pdf p16 (images only). Context drafted from the
+# artwork (delivery bags, van, "cow's milk ... made with Mongolian technology").
+name: { en: "Milkman" }
+client: "Milkman"
+context: { en: "Milk delivery brand for cow's milk and cream made with Mongolian technology." }
+category: identity
+services: [Branding]
+year: null
+case:
+  challenge: null
+  insight: null
+  idea:
+    en: "A friendly wordmark in milk blue and cream that reads from across the street, carried through the delivery van, shop sign, packaging, delivery bags, business cards and product photography."
+  result: null
+needed:
+  - "Short case: the problem in one line"
+  - "A concrete result"
+  - "Confirm the context line"
+cover: assets/van.jpg
+gallery:
+  - assets/cup.jpg
+  - assets/sign.jpg
+  - assets/butter.jpg
+  - assets/milk.jpg
+  - assets/bags.jpg
+  - assets/cards.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 78
+status: review
+layout:
+  - layout: case
+    images: [assets/van.jpg, assets/cup.jpg, assets/sign.jpg, assets/butter.jpg, assets/milk.jpg, assets/bags.jpg]

@@ -1,0 +1,39 @@
+# Source: reference/portfolio-2611.pdf p20 (posters only, no case text).
+# Text below is drafted only from what the artwork shows. Everything else is `null`
+# and appears as a "Needed" note in draft editions.
+name: { en: "Crafted Flatzz" }
+client: "Pizza Hut"
+context: { en: "International pizza chain." }
+category: campaign
+services: null                    # NEEDED: what BrandOn did (campaign idea, key visuals, photography, TVC?)
+year: null
+case:
+  challenge: null                 # NEEDED
+  insight: null                   # NEEDED
+  idea:
+    en: "Launch campaign for Crafted Flatzz, a new flatbread pizza sized for one, positioned as the perfect lunch for a busy day. Office workers are caught mid-task with a Crafted Flatzz, a hand-drawn arrow points at the pizza, and every piece signs off with 'Pizza, differently'."
+  result: null                    # NEEDED: a number, a client quote or a specific outcome
+highlight: null
+films:
+  - { title: { en: "Crafted Flatzz TVC" }, url: null }     # NEEDED: link (brief: [LINK NEEDED])
+needed:
+  - "Services: what BrandOn did on this campaign"
+  - "Challenge and insight, two lines each"
+  - "A concrete result"
+  - "TVC link, ideally unlisted YouTube or Vimeo"
+  - "Higher resolution posters (current files are 350 to 1050 px wide)"
+cover: assets/hero-lunch.jpg
+gallery:
+  - assets/towel.jpg
+  - assets/sharing.jpg
+  - assets/office-bite.jpg
+  - assets/lunch-station-15k.jpg
+  - assets/only-yours.jpg
+  - assets/meatball.jpg
+  - assets/box.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 100
+status: review
+layout:
+  - layout: case
+    images: [assets/hero-lunch.jpg, assets/towel.jpg, assets/sharing.jpg, assets/office-bite.jpg, assets/lunch-station-15k.jpg, assets/only-yours.jpg]

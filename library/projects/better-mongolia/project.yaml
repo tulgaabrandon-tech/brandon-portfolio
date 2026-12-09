@@ -1,0 +1,32 @@
+# Source: reference/portfolio-2611.pdf p8. Case text translated from the Mongolian.
+# Excluded: assets/burger-king-25000-LOREM.jpg (poster copy is Lorem ipsum; CEO brief item 10).
+name: { en: "Better Mongolia" }
+client: "Max Group"
+context: { en: "Large Mongolian group of companies active in many sectors." }
+category: campaign
+services: [Campaign, Strategy, Branding]
+year: null
+case:
+  challenge:
+    en: "Max Group is a large national group active in many sectors, yet few people knew its companies belong to one ecosystem."
+  insight:
+    en: "People connect with the real stories of the people who work somewhere more than with a corporate structure and its subsidiaries."
+  idea:
+    en: "Under the Better Mongolia campaign we built a content series on the real stories, achievements and contributions of Max Group employees, so the group's impact is understood at a human level."
+  result:
+    en: "The public came to see Max Group as one group, and brand affinity and group awareness grew."
+result_status: needed
+needed:
+  - "A concrete result: reach, recall, applications, or a client quote"
+  - "The Burger King '25000' poster with real copy instead of Lorem ipsum (removed for now)"
+cover: assets/driver-50.jpg
+gallery:
+  - assets/hotel-76701.jpg
+  - assets/builder-120.jpg
+  - assets/dairy-280.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 70
+status: review
+layout:
+  - layout: case
+    images: [assets/driver-50.jpg, assets/hotel-76701.jpg, assets/builder-120.jpg, assets/dairy-280.jpg]

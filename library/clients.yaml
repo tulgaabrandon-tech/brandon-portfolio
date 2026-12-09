@@ -1,4 +1,58 @@
-# Client list for the Clients page. Only real, approved clients.
-# name: as the client wants to be written; logo: optional path under library/clients/
-# show: false hides a client from every edition (e.g. under NDA).
-clients: []
+# Clients shown on the clients page, in display order. Only real clients.
+# name: as the client wants to be written. show: false hides a client (e.g. NDA).
+# Logos in library/clients/logos/ are the colour files lifted from the current
+# portfolio (reference/portfolio-2611.pdf, p3). They are small rasters: replace
+# each with the client's vector logo when available. The build makes a one-colour
+# version of every logo (engine/logos.py); `mode` picks how:
+#   ink  (default) every coloured pixel becomes ink, white stays paper
+#   luma           darkness becomes ink density (for a logo on a coloured box)
+# international: true puts a client in the first group (CEO brief, Dec 2026).
+# A client without a logo file is set as its name in type until a logo arrives.
+
+clients:
+  # International brands first, in the order the CEO gave
+  - { name: Pizza Hut, logo: pizza-hut.png, international: true }
+  - { name: Emart, logo: emart.png, international: true }
+  - { name: GEOX, logo: geox.png, international: true }
+  - { name: Legrand, logo: legrand.png, international: true }
+  - { name: Yili, logo: yili.png, international: true }
+  - { name: FranklinCovey, logo: franklincovey.png, international: true }
+  - { name: Burger King, logo: null, international: true }   # logo needed: not in the current portfolio
+  # Also international, not named in the brief: confirm placement
+  - { name: Netatmo, logo: netatmo.png, international: true }
+  - { name: Wall Street English, logo: wall-street-english.png, international: true }
+  # Mongolian brands, in the current portfolio's order
+  - { name: Mobicom, logo: mobicom.png }
+  - { name: Unitel, logo: unitel.png }
+  - { name: APU Dairy, logo: apu-dairy.png }
+  - { name: VIDAN, logo: vidan.png }
+  - { name: Max Group, logo: max-group.png }
+  - { name: TESO, logo: teso.png }
+  - { name: Durvun Ulzii, logo: durvun-ulzii.png }
+  - { name: Milkman, logo: milkman.png }
+  - { name: Mongolian Marketing Association, logo: mongolian-marketing-association.png }
+  - { name: Ulaanbaatar Coffee, logo: ulaanbaatar-coffee.png }
+  - { name: Jur Ur Bakery, logo: jur-ur-bakery.png }
+  - { name: Bishrelt Beauty, logo: bishrelt-beauty.png }
+  - { name: Welltrust, logo: welltrust.png }
+  - { name: LaMuse Therapeutics, logo: lamuse.png }
+  - { name: Cable House, logo: cable-house.png, mode: luma }
+  - { name: iTrip, logo: itrip.png }
+  - { name: iHotel.mn, logo: ihotel.png }
+  - { name: Jack's Coffee, logo: jacks-coffee.png }
+  - { name: Dana Milk, logo: dana-milk.png }
+  - { name: VIDAN Foods, logo: vidan-foods.png }
+  - { name: Women Care Clinic, logo: women-care-clinic.png }
+  - { name: Owolovo, logo: owolovo.png }
+  - { name: "Name to confirm (p3, logo 27)", logo: logo-27.png }
+  - { name: Black Energy, logo: black-energy.png }
+  - { name: Bichil Globus, logo: bichil-globus.png }
+  - { name: Nano Impex, logo: nano-impex.png }
+  - { name: nitoPay, logo: nitopay.png }
+  - { name: PINUTA, logo: pinuta.png }
+  - { name: PRO, logo: pro.png }
+  - { name: Sain, logo: sain.png }
+  - { name: Deezh, logo: deezh.png }
+  - { name: Honin Nuga, logo: honin-nuga.png }
+  - { name: Tsever Suu, logo: tsever-suu.png }
+  - { name: Mongol, logo: mongol.png }

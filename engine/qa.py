@@ -15,6 +15,7 @@ import typst
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageStat
 
+from .fonts import ACCENT, ALLOWED, VF
 from .library import ROOT
 
 MM = 72 / 25.4
@@ -34,7 +35,7 @@ def fonts_report(pdf: Path, errors: list):
         name = parts[0].split("+")[-1]
         names.add(name)
         emb = parts[-5] if len(parts) >= 5 else "?"
-        if "Geologica" not in name:
+        if not name.startswith(ALLOWED):
             errors.append(f"font not allowed: {name}")
         if emb != "yes":
             errors.append(f"font not embedded: {name}")
@@ -65,12 +66,16 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
     for r in records:
         if r["kind"] == "overflow":
             errors.append(f"p{r['page']}: text overflows '{r['id']}' by {r['need_mm'] - r['have_mm']:.1f} mm")
+        elif r["kind"] == "needed":
+            (warnings if data.get("draft") else errors).append(f"p{r['page']}: needed: {r['what']}")
         elif r["kind"] == "image":
             image_pages.add(r["page"])
             fw, fh, pw, ph = r["frame_w_mm"], r["frame_h_mm"], r["px_w"], r["px_h"]
             s = max(fw / pw, fh / ph) if r["fit"] == "cover" else min(fw / pw, fh / ph)
             crop = 1 - (fw * fh) / (pw * s * ph * s) if r["fit"] == "cover" else 0
-            src = next((im for pg in data["pages"] for im in ([pg.get("image")] + (pg.get("images") or []))
+            src = next((im for pg in data["pages"] for im in ([pg.get("image")] + (pg.get("images") or [])
+                        + [t["image"] for t in pg.get("tiles") or []]
+                        + [t["image"] for grp in pg.get("groups") or [] for t in grp.get("tiles") or []])
                         if im and im["src"] == r["src"]), None)
             orig_scale = (src["orig_w"] / src["w"]) if src else 1
             ppi = 25.4 / s * orig_scale
@@ -81,8 +86,8 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
                 warnings.append(f"p{r['page']}: {crop:.0%} of {name} cropped in '{r['id']}'")
 
     # text: Mongolian coverage, edge safety, folios
-    vf = TTFont(ROOT / "assets/fonts/geologica/Geologica-VF.ttf")
-    cmap = vf.getBestCmap()
+    cmaps = {"Geologica": TTFont(VF).getBestCmap(), "ArchitectsDaughter": TTFont(ACCENT).getBestCmap()}
+    missing_glyphs = {k: set() for k in cmaps}
     all_text = ""
     trim = pymupdf.Rect(fmt["bleed_mm"] * MM, fmt["bleed_mm"] * MM,
                         ew - fmt["bleed_mm"] * MM, eh - fmt["bleed_mm"] * MM)
@@ -92,6 +97,11 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
         all_text += t
         if "�" in t:
             errors.append(f"p{i}: unmapped character in text layer")
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line["spans"]:
+                    face = "ArchitectsDaughter" if "ArchitectsDaughter" in span["font"] else "Geologica"
+                    missing_glyphs[face] |= {c for c in span["text"] if c.strip() and ord(c) not in cmaps[face]}
         for b in page.get_text("blocks", flags=pymupdf.TEXT_ACCURATE_BBOXES):
             r = pymupdf.Rect(b[:4])
             if r.x0 < trim.x0 + safe or r.y0 < trim.y0 + safe or r.x1 > trim.x1 - safe or r.y1 > trim.y1 - safe:
@@ -102,9 +112,9 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
             folio_zone = pymupdf.Rect(trim.x1 - 40 * MM, trim.y1 - 12 * MM, trim.x1, trim.y1)
             if str(i) not in page.get_text(clip=folio_zone).split():
                 errors.append(f"p{i}: page number missing or wrong")
-    missing_glyphs = sorted({c for c in all_text if c.strip() and ord(c) not in cmap})
-    if missing_glyphs:
-        errors.append(f"characters not in Geologica: {''.join(missing_glyphs)}")
+    for face, chars in missing_glyphs.items():
+        if chars:
+            errors.append(f"characters not in {face}: {''.join(sorted(chars))}")
     mn_seen = sorted(MONGOLIAN & set(all_text))
 
     # renders: empty pages, contact sheet

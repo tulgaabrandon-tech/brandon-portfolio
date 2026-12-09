@@ -13,6 +13,7 @@ colour:
 type:
   family: "Geologica"
   family_sharp: "Geologica Sharp"   # numerals, folios, data
+  family_hand: "Architects Daughter" # handwritten accent: notes, captions, the one divider. Latin only, never Mongolian
   weights: { light: 200, text: 300, regular: 400, medium: 500, bold: 700, black: 900 }
 
 format:

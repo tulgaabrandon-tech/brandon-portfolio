@@ -102,3 +102,64 @@
     at(M, H - 8.5mm, label(fill: fill, running))
   }
 }
+
+// ---- Handwritten accent (Architects Daughter) -------------------------------------
+// For notes, captions and the one divider. Latin only: never set Mongolian in it.
+#let handf = T.type.family_hand
+#let hand(t, size: 14pt, fill: red) = text(font: handf, size: size, fill: fill)[#set par(leading: 0.45em); #lines(t)]
+
+// ---- Draft markers ---------------------------------------------------------------
+// A missing fact. Visible in draft editions; QA fails a final edition that has any.
+#let needed(what, w: auto, fill: red) = {
+  qa((kind: "needed", what: what))
+  box(width: w, stroke: 0.6pt + fill, inset: (x: 2.2mm, y: 1.8mm), radius: 0pt,
+    text(font: sans, size: 7pt, weight: 600, fill: fill)[#upper(D.labels.needed): #what])
+}
+
+// ---- Film elements ----------------------------------------------------------------
+#let play-icon(d: 14mm) = box(width: d, height: d, {
+  circle(radius: d / 2, fill: white.transparentize(8%))
+  place(top + left, dx: d * 0.4, dy: d * 0.3,
+    polygon(fill: red, (0mm, 0mm), (d * 0.34, d * 0.2), (0mm, d * 0.4)))
+})
+
+// Tile from the planner: {image, x, y, w, h, link?}
+#let tile(t, id: "tile", fit: "cover") = {
+  let body = {
+    img(t.image, t.w * 1mm, t.h * 1mm, fit: fit, id: id)
+    if t.at("link", default: none) != none {
+      place(center + horizon, play-icon(d: calc.min(t.w, t.h) * 0.22mm))
+    }
+  }
+  let content = if t.at("link", default: none) != none { link(t.link, body) } else { body }
+  at(t.x * 1mm, t.y * 1mm, content)
+}
+
+// QR + handwritten call + short URL. film: {title, url, short, qr} (url may be none)
+#let film-block(f, w: 80mm, fill: ink, qr-size: 17mm) = {
+  if f == none { return }
+  if f.url == none {
+    needed((f.title + " link"), fill: if fill == ink { red } else { white })
+    return
+  }
+  link(f.url, grid(columns: (qr-size, 1fr), column-gutter: 4mm, align: (left + top, left + horizon),
+    image(f.qr, width: qr-size),
+    {
+      let c = if fill == ink { red } else { white }
+      box(hand(D.labels.watch, size: 13pt, fill: c))
+      box(text(font: sans, size: 11pt, fill: c, " →"))
+      v(1mm)
+      text(font: sans, size: 7pt, weight: 600, fill: fill, f.title)
+      linebreak()
+      text(font: sans, size: 7pt, weight: 300, fill: fill, f.short)
+    }))
+}
+
+#let draft-mark(fill: red) = if D.at("draft", default: false) {
+  at(W / 2 - 15mm, H - 8.5mm, box(width: 30mm, align(center,
+    text(font: sans, size: 6.5pt, weight: 700, tracking: 0.12em, fill: fill, D.labels.draft))))
+}
+
+// Folio with the draft mark added in draft editions.
+#let folio-base = folio
+#let folio(fill: ink, running: none) = { folio-base(fill: fill, running: running); draft-mark(fill: if fill == ink { red } else { fill }) }

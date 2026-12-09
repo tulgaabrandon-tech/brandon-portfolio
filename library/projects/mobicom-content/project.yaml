@@ -1,0 +1,23 @@
+# Source: reference/portfolio-2611.pdf p19 (standalone posters). Caption from the CEO brief.
+name: { en: "Mobicom content" }
+client: "Mobicom"
+context: { en: "Mongolia's first and largest mobile operator." }
+category: content
+services: null
+year: null
+cover: assets/mobiai.jpg
+gallery:
+  - assets/hitone.jpg
+  - assets/mymobi.jpg
+  - assets/esim-travel.jpg
+  - assets/data-pack-hand.jpg
+  - assets/duo.jpg
+  - assets/superstars.jpg
+  - assets/friends-data.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 94
+status: review
+layout:
+  - layout: wall
+    caption: { en: "Content creation precisely tailored to each target audience." }
+    images: [assets/mobiai.jpg, assets/hitone.jpg, assets/mymobi.jpg, assets/esim-travel.jpg, assets/data-pack-hand.jpg, assets/duo.jpg, assets/superstars.jpg, assets/friends-data.jpg]

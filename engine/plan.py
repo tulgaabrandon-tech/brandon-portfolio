@@ -22,6 +22,7 @@ Manual plan: project.yaml `layout:` as a list of pages, e.g.
 """
 from __future__ import annotations
 
+from .compose import Geo, film, mosaic
 from .library import Project, text
 
 LANDSCAPE, PANORAMA, PORTRAIT = 1.3, 1.9, 0.85
@@ -60,7 +61,8 @@ def meta_rows(p: Project, labels: dict, lang: str):
     return rows
 
 
-def plan_project(p: Project, images: dict, no: str, lang: str, labels: dict, max_pages: int) -> list[dict]:
+def plan_project(p: Project, images: dict, no: str, lang: str, labels: dict, max_pages: int,
+                 fmt: dict | None = None) -> list[dict]:
     """images: file -> derived image record (with caption/fit merged in)."""
     d = p.data
     name = text(d.get("name"), lang)
@@ -70,6 +72,8 @@ def plan_project(p: Project, images: dict, no: str, lang: str, labels: dict, max
             "year": d.get("year"), "running": running}
 
     if isinstance(d.get("layout"), list):
+        if any(item.get("layout") in CASE_LAYOUTS for item in d["layout"]):
+            return case_pages(p, images, base, Geo.of(fmt), lang, labels)[:max_pages]
         return manual(d["layout"], images, base)[:max_pages]
 
     pool = [images[i["file"]] for i in p.images() if i["file"] in images]
@@ -166,3 +170,64 @@ def manual(spec: list, images: dict, base: dict) -> list[dict]:
             page["images"] = [images[f] for f in item["images"]]
         out.append(page)
     return out
+
+
+# ---- Case pages (one fixed text column, image mosaic beside it) ----------------------
+CASE_LAYOUTS = {"case", "wall", "brands"}
+BLOCKS = (("challenge", "challenge"), ("insight", "insight"), ("idea", "solution"), ("result", "result"))
+
+
+def case_area(g: Geo):
+    """Image area of a case page: right of the 4-column text column."""
+    x = g.cx(4) + g.G
+    return x, g.M, g.W - g.M - x, g.H - 2 * g.M
+
+
+def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: dict) -> list[dict]:
+    d = p.data
+    L = labels["case"]
+    films = d.get("films") or []
+    f = film(films[0], text(films[0].get("title"), lang)) if films else None
+    head = {**base, "context": text(d.get("context"), lang),
+            "services": ", ".join(text(s, lang) for s in d.get("services") or []) or None,
+            "needed_items": list(d.get("needed") or [])}
+    pages = []
+    for item in d["layout"]:
+        kind = item["layout"]
+        ims = [images[x] for x in item.get("images") or []]
+        if kind == "case":
+            blocks = []
+            case = d.get("case") or {}
+            for key, lab in BLOCKS:
+                blocks.append({"label": L[lab], "text": text(case.get(key), lang)})
+            hl = d.get("highlight")
+            x, y, w, h = case_area(g)
+            tiles = mosaic(ims, x, y, w, h, g.G)
+            if tiles and f and f["url"]:
+                big = max(tiles, key=lambda t: t["w"] * t["h"])
+                big["link"] = f["url"]
+            pages.append({**head, "layout": "case", "blocks": blocks, "tiles": tiles,
+                          "area": {"x": x, "y": y, "w": w, "h": h},
+                          "highlight": {"figure": hl["figure"], "label": text(hl["label"], lang)} if hl else None,
+                          "result_vague": d.get("result_status") == "needed",
+                          "film": f})
+        elif kind == "wall":
+            top = g.M + g.H * 0.17
+            tiles = mosaic(ims, g.M, top, g.W - 2 * g.M, g.H - top - g.M - 3, g.G)
+            pages.append({**head, "layout": "wall", "caption": text(item.get("caption"), lang),
+                          "tiles": tiles})
+        elif kind == "brands":
+            groups = d.get("groups") or []
+            n = max(1, len(groups))
+            cw = (g.W - 2 * g.M - (n - 1) * g.G) / n
+            top = g.M + g.H * 0.31
+            ch = (g.H - top - g.M - 3 - g.G) / 2
+            cols = []
+            for k, grp in enumerate(groups):
+                x = g.M + k * (cw + g.G)
+                tiles = [{"image": images[f_], "x": x, "y": top + j * (ch + g.G), "w": cw, "h": ch}
+                         for j, f_ in enumerate(grp.get("images", [])[:2])]
+                cols.append({"name": grp["name"], "note": text(grp.get("note"), lang), "x": x,
+                             "w": cw, "tiles": tiles})
+            pages.append({**head, "layout": "brands", "groups": cols, "top": top})
+    return pages

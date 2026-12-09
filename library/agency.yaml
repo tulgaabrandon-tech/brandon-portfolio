@@ -1,46 +1,75 @@
-# Agency information. Single source for intro, capabilities, about and contact.
+# Agency information. Single source for intro, awards, capabilities, how we work and contact.
 # Text fields take {en: ..., mn: ...}. Leave a language empty rather than guess.
+# `null` means not known yet: draft editions show it as a "Needed" note, and a
+# final edition (draft: false) refuses to build while any are left.
 # Every field records where it came from in `sources`.
 
 name: BrandOn Creative House
 city: { en: "Ulaanbaatar, Mongolia", mn: "Улаанбаатар, Монгол Улс" }
 
 slogan:
-  en: "Creativity thrives only in freedom."
-  mn: null            # no approved Mongolian version yet
-# Same slogan with the line breaks used on large layouts (cover), as on the
-# brandbook's tote bag. "\n" marks a break.
-slogan_display:
-  en: "Creativity\nthrives\nonly in\nfreedom."
+  en: "Your partner in Creativity"
   mn: null
+slogan_display:          # "\n" marks a line break on large layouts (cover)
+  en: "Your partner\nin Creativity"
+  mn: null
+# Former line from the brandbook (p7), kept for reference: "Creativity thrives only in freedom."
 
 intro:
   headline:
-    en: "Creativity thrives only in freedom."
+    en: "BrandOn Creative House"
     mn: null
-  body:
+  body:                  # translated from the current portfolio, p2
     en:
-      - "BrandOn Creative House is a creative agency founded in 2019 by three friends who wanted to create and distribute beautiful things without being confined by traditional work hours. The agency operates with an emphasis on freedom, allowing its team to work flexibly while focusing on delivering high-quality results."
-      - "As of 2025, BrandOn Creative House has grown into an 8-person team, attracting the right talent and clients through its philosophy of creativity without force. The agency values beautiful execution and works with brands that align with its vision of quality and innovation."
+      - "BrandOn Creative House is a creative agency founded in 2019, working across brand strategy, creative solutions and marketing communications."
+      - "We bring together a brand's character, its business goals and what its customers need, then develop and carry out creative solutions grounded in strategy."
+      - "Our team has competed in major Mongolian and international creative competitions: national winner of Young Spikes Mongolia 2023, and competitors at Spikes Asia 2023, Cannes Young Lions 2023 and Cannes Young Lions 2026."
     mn: null
+  story:                 # brandbook p9 About text, not used in the Dentsu edition
+    en:
+      - "BrandOn Creative House is a creative agency founded in 2019 by three friends who wanted to create and distribute beautiful things without being confined by traditional work hours."
+      - "As of 2025, BrandOn Creative House has grown into an 8-person team."
 
-capabilities:
-  - { en: "Branding", mn: null }
-  - { en: "Creative campaigns", mn: null }
-  - { en: "Advertising", mn: null }
-  - { en: "Content production", mn: null }
-  - { en: "Photography", mn: null }
-  - { en: "Video", mn: null }
+capabilities:            # current portfolio, p2 ("Үндсэн үйлчилгээ")
+  - { en: "Brand strategy", mn: "Брэнд стратеги" }
+  - { en: "Branding", mn: "Брэндинг" }
+  - { en: "Marketing campaigns", mn: "Маркетингийн кампанит ажил" }
+  - { en: "Social media content", mn: "Сошиал медиа контент" }
+  - { en: "Video production", mn: "Видео продакшн" }
+  - { en: "Design", mn: "Дизайн" }
+
+awards:                  # CEO brief, Dec 2026, item 2; also current portfolio p2
+  - { year: 2023, name: "Young Spikes Mongolia", result: { en: "Winner" }, win: true }
+  - { year: 2023, name: "Spikes Asia", result: { en: "Integrated competitor" } }
+  - { year: 2023, name: "Cannes Young Lions", result: { en: "Design competitor" } }
+  - { year: 2026, name: "Cannes Young Lions", result: { en: "Media competitor" } }
+
+showreel:
+  title: { en: "Showreel" }
+  url: null              # NEEDED (brief item 20)
+
+how_we_work:             # CEO brief item 19. Only the time zone is known.
+  team:
+    size: null           # NEEDED: brandbook says 8 people as of 2025; confirm today's number
+    roles: null          # NEEDED: list of roles, e.g. as {role, count} pairs
+  process: null          # NEEDED: the steps BrandOn actually follows, with one line each
+  turnaround: null       # NEEDED: typical turnaround for a campaign, an identity, a content month
+  time_zone:
+    en: "Ulaanbaatar runs on UTC+8, one hour behind Tokyo. Our working day overlaps almost fully with yours."
 
 contact:
   website: brand-on.mn
-  email: null         # letterhead mockup shows contact@brand-on.mn: confirm before use
-  phone: null         # letterhead mockup shows +976 9907 5821: confirm before use
+  phone: "+976 9907 5821"     # current portfolio p21
+  email: null                 # NEEDED (brief item 21); letterhead mockup shows contact@brand-on.mn
+  person: null                # NEEDED: { name: ..., role: ... }
   address: null
   social: []
 
 sources:
-  slogan: brandbook p7
-  intro: brandbook p9 (About text)
-  capabilities: project brief, December 2026 (services list, needs approval)
-  website: brandbook p10-17
+  slogan: user, December 2026 ("Our slogan is Your partner in Creativity")
+  intro: current portfolio p2, translated from Mongolian
+  capabilities: current portfolio p2
+  awards: CEO brief (Dentsu Japan application), December 2026
+  time_zone: Mongolia UTC+8 and Japan UTC+9, neither observes daylight saving time
+  phone: current portfolio p21
+  website: brandbook p10-17, current portfolio p21

@@ -1,0 +1,37 @@
+# Source: reference/portfolio-2611.pdf p6. Case text translated from the Mongolian.
+# "Гахай" (pig) is what farmers call a cucumber that has grown past standard size.
+# Privacy: the farmer's phone number and bank account are blurred (CEO brief item 13).
+name: { en: "Save the Pig" }
+client: "VIDAN"
+context: { en: "Campaign by VIDAN, a Mongolian vegetable and food producer, for the farmers who grow for it." }
+category: campaign
+services: [Campaign, Strategy, Branding]
+year: null
+case:
+  challenge:
+    en: "Heavy rain made cucumbers overgrow. Farmers call these oversized cucumbers 'pigs'. They were too big for the market standard and could not be sold, and many farmers faced bankruptcy."
+  insight:
+    en: "When people understand the problem and meet a real person's story, buying becomes support."
+  idea:
+    en: "We brought the overgrown 'pigs' to Ulaanbaatar and opened a sale where people paid whatever they wanted. Activations in several locations put the farmers' problem in front of the whole city."
+  result:
+    en: "Reached about 1 million people on Facebook, in a country of 3.5 million. Raised more than 10,000,000₮ for the farmers, and VIDAN's brand reach grew by more than 1000%."
+result_status: confirmed
+highlight:
+  figure: "1M"
+  label: { en: "people reached on Facebook, in a country of 3.5 million" }
+films:
+  - { title: { en: "Save the Pig case film" }, url: null }    # NEEDED: Facebook link (brief: [LINK NEEDED])
+needed:
+  - "Case film link, ideally unlisted YouTube or Vimeo"
+cover: assets/city-cucumber.jpg
+gallery:
+  - assets/emart.jpg
+  - { file: assets/farmer-poster.jpg, redact: [[0.21, 0.725, 0.335, 0.765], [0.15, 0.785, 0.445, 0.845]] }
+  - assets/parking.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 89
+status: review
+layout:
+  - layout: case
+    images: [assets/city-cucumber.jpg, assets/emart.jpg, assets/farmer-poster.jpg, assets/parking.jpg]

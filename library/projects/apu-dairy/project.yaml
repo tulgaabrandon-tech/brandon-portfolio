@@ -1,0 +1,32 @@
+# Case from the CEO brief (item 8). Posters from reference/portfolio-2611.pdf p17-18.
+name: { en: "From herders to the factory" }
+client: "APU Dairy"
+context: null                     # NEEDED (the logo line reads "Mongolian dairy factory")
+category: campaign
+services: null
+year: null
+case: { challenge: null, insight: null, idea: null, result: null }
+films:
+  - { title: { en: "From herders to the factory" }, url: null }   # brief: [LINK NEEDED]
+needed:
+  - "Case text: context line, challenge, insight, idea, result"
+  - "Film stills for the case page"
+  - "Video link, ideally unlisted YouTube or Vimeo"
+cover: assets/mongol-tarag.jpg
+gallery:
+  - assets/pro-bulgarian.jpg
+  - assets/girl-milk.jpg
+  - assets/pro-milk-kitchen.jpg
+  - assets/deezh-butter.jpg
+  - assets/sain-yogurt.jpg
+  - assets/pro-beach.jpg
+  - assets/honin-nuga.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 76
+status: review
+layout:
+  - layout: case
+    images: []
+  - layout: wall
+    caption: null
+    images: [assets/mongol-tarag.jpg, assets/pro-bulgarian.jpg, assets/girl-milk.jpg, assets/pro-milk-kitchen.jpg, assets/deezh-butter.jpg, assets/sain-yogurt.jpg, assets/pro-beach.jpg, assets/honin-nuga.jpg]

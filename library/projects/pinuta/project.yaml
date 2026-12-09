@@ -1,0 +1,32 @@
+# Source: reference/portfolio-2611.pdf p9. Case text translated from the Mongolian.
+# The original names a competitor brand (Цөмөөхэй); left out here, confirm.
+name: { en: "PINUTA" }
+client: "PINUTA"
+context: { en: "Mongolian pine nut brand made for export markets." }
+category: packaging
+services: [Branding, Packaging design]
+year: null
+case:
+  challenge:
+    en: "Pine nuts are a traditional product, so nearly every brand on the market, the best known included, wore the same traditional look."
+  insight:
+    en: "In export markets the first choice is made on how a product looks, not on where it comes from."
+  idea:
+    en: "We broke PINUTA away from the traditional look and built it in the visual language of a modern Western snack. Clean, confident colour, typography and packaging that stand out on the shelf make it a brand ready for international markets."
+  result:
+    en: "A brand that stands apart from its competitors, with a modern, recognisable look aimed at export markets."
+result_status: needed
+needed:
+  - "A concrete result: export listings, markets entered, sales, or a client quote"
+cover: assets/pouch.jpg
+gallery:
+  - assets/butter.jpg
+  - assets/ice-cream.jpg
+  - assets/oil.jpg
+  - assets/chocolate.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 68
+status: review
+layout:
+  - layout: case
+    images: [assets/pouch.jpg, assets/butter.jpg, assets/ice-cream.jpg, assets/oil.jpg, assets/chocolate.jpg]

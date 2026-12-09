@@ -1,0 +1,33 @@
+# Source: reference/portfolio-2611.pdf p7. Case text translated from the Mongolian.
+# Excluded: assets/laptop-slides-LOREM.jpg (mockup shows "Lorem ipsum"; CEO brief item 10).
+name: { en: "Mobicom 30th anniversary" }
+client: "Mobicom"
+context: { en: "Mongolia's first and largest mobile operator." }
+category: identity
+services: [Logo design, Branding]
+year: null
+case:
+  challenge:
+    en: "For one year the anniversary logo would replace Mobicom's main logo. It had two jobs: keep Mobicom's history and show where the brand is heading."
+  insight:
+    en: "Strong brands show their past, but people value them for where they are going."
+  idea:
+    en: "We drew the 30 in Mobicom red as one flowing, unbroken movement that speaks of continuous growth and momentum. Its round forms stand for connection, network and continuity, and tie the system to the core brand identity."
+  result:
+    en: "One look across every channel for the anniversary year, carrying Mobicom's heritage into a modern, forward-looking identity."
+result_status: needed             # current line is not concrete (CEO brief item 11)
+highlight: null
+needed:
+  - "A concrete result: where the logo ran, how many touchpoints, or a client quote"
+  - "Clean mockups without Lorem ipsum (laptop and slides tile removed)"
+  - "Higher resolution mockups (current files are about 580 px wide)"
+cover: assets/mugs.jpg
+gallery:
+  - assets/bottle.jpg
+  - assets/phone-cases.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 95
+status: review
+layout:
+  - layout: case
+    images: [assets/mugs.jpg, assets/bottle.jpg, assets/phone-cases.jpg]

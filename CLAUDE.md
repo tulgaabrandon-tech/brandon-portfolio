@@ -11,8 +11,15 @@ This is a publishing system maintained over years, not a one-off document.
   the project's `notes.md`. Ask the user.
 - **Approval:** only `status: approved` projects reach client-facing editions.
   You may move a project to `review`; only the user approves.
-- **Typeface:** Geologica only (built from `assets/fonts/geologica/Geologica-VF.ttf`).
-  No other font anywhere.
+- **Typefaces:** Geologica for everything (built from `assets/fonts/geologica/Geologica-VF.ttf`),
+  plus Architects Daughter (`assets/fonts/architects-daughter/`) as a handwritten accent
+  only: short notes, captions, "Watch the film", the one divider. Architects Daughter
+  is Latin only: never set Mongolian in it (QA fails the build). No other font.
+- **Missing facts show, they don't vanish.** A `null` field renders as a red
+  "Needed" note in `draft: true` editions and is listed on the closing "Open items"
+  pages. A final edition (`draft: false`) refuses to build while any remain.
+- **Privacy:** blur personal details on client work (phone numbers, bank accounts)
+  with `redact:` boxes on the gallery entry. Originals stay untouched.
 - **Brand:** `brand/BRAND.md` is the authority (red `#DA1F34`, black, white; logo
   files in `brand/logo/`). Do not invent brand elements.
 - **Copy:** never use em dashes; use colons, commas or periods. Mongolian must read
@@ -31,10 +38,22 @@ the mark at giant scale cropped by the page edge. Keep this language for revisio
 unless the user asks for a redesign. Earlier explorations are in `explorations/`
 (history only, not used by the build).
 
+## Case system (Dentsu edition onward)
+
+Projects with a `layout:` list using `case`, `wall` or `brands` pages use one title
+font and one fixed position for title and text on every case page: text column on
+columns 1 to 4 (client, title, context line, services, Challenge / Insight /
+Solution / Result, film block with QR), image mosaic to the right (planned in
+`engine/compose.py`). Fields: `context` (one line on who the client is), `case`,
+`highlight` (big result figure), `result_status: needed` (flags a vague result),
+`films` (url gets a QR, short URL and a clickable play tile), `needed` (open items).
+`editions/dentsu-japan.yaml` is the reference edition.
+
 ## Commands
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
+.venv/bin/python -m engine.build editions/dentsu-japan.yaml          # current application portfolio
 .venv/bin/python -m engine.build editions/full.yaml                  # build + QA
 .venv/bin/python -m engine.build editions/demo.yaml                  # all layouts, example project
 .venv/bin/python -m engine.ingest <files or folders> --id <id> [--name "Title"]
@@ -45,20 +64,21 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
 
 | Path | What |
 | --- | --- |
-| `library/agency.yaml` | intro, slogan, capabilities, contact |
-| `library/clients.yaml` | client list |
+| `library/agency.yaml` | intro, slogan, capabilities, awards, showreel, how we work, contact |
+| `library/clients.yaml` | client list in display order; logos in `library/clients/logos/` (made one-colour by `engine/logos.py`) |
 | `library/labels.yaml` | printed interface words, en and mn |
 | `library/projects/<id>/` | `project.yaml`, `source/`, `assets/`, `notes.md` |
 | `editions/*.yaml` | output configurations |
 | `design/tokens.yaml` | colours, type, page formats, grid |
 | `templates/` | `lib.typ` (system), `layouts.typ` (pages), `main.typ` (entry) |
-| `engine/` | `build`, `plan`, `images`, `qa`, `ingest`, `library`, `fonts`, `extract_logo` |
+| `engine/` | `build`, `plan`, `compose`, `images`, `logos`, `qa`, `ingest`, `library`, `fonts`, `extract_logo` |
+| `reference/` | the previous portfolio and the CEO brief it is being rebuilt from |
 | `build/` | generated (ignored): fonts, images, data.json, page renders, QA |
 | `output/` | finished PDFs (ignored by git) |
 
 ## Adding a project (the usual job)
 
-1. Ingest: `engine.ingest <material> --id <year>-<client>-<project>`.
+1. Ingest: `engine.ingest <material> --id <year>-<client>-<project>` (leave the year out when it is not known).
 2. Read everything: `notes.md` (extracted text, inventory), the PDF page renders in
    `build/ingest/<id>/pages/`, the asset sheet `build/ingest/<id>/assets.png`, and
    look at the images themselves.

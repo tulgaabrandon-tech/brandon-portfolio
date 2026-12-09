@@ -1,0 +1,36 @@
+# Source: reference/portfolio-2611.pdf p15 (vector tiles rendered at 400 dpi; the
+# website screen inside is a small raster). Context drafted from the website
+# screen in the mockup: confirm.
+name: { en: "Hairan.mn" }
+client: "Hairan.mn"
+context: { en: "Ulaanbaatar app that sells surplus food from bakeries and cafés at low prices." }
+category: identity
+services: [Branding, Design system]
+year: null
+case:
+  challenge: null
+  insight: null
+  idea:
+    en: "A modular identity built from one shape, a shopping bag holding a heart. Solid and line logos, an oversized logo for backgrounds, a line motif, a repeating pattern and an icon set all follow the same rules, from the app to the website."
+  result: null
+needed:
+  - "The AI-friendly angle (CEO brief item 6): how the system is built so it can be extended and produced with AI tools, in two or three facts"
+  - "Challenge and insight"
+  - "A concrete result"
+  - "Confirm the context line"
+cover: assets/logo-solid.jpg
+gallery:
+  - assets/heart.jpg
+  - assets/website.jpg
+  - assets/icons.jpg
+  - assets/pattern.jpg
+  - assets/line-motif.jpg
+  - assets/oversized-line.jpg
+  - assets/logo-line.jpg
+  - assets/oversized-solid.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 80
+status: review
+layout:
+  - layout: case
+    images: [assets/logo-solid.jpg, assets/heart.jpg, assets/website.jpg, assets/icons.jpg, assets/pattern.jpg, assets/logo-line.jpg]

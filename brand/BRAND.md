@@ -78,8 +78,8 @@ gives no rules on photography style, retouching or cropping.
 
 ## Verbal identity
 
-- Slogan: **"Creativity thrives only in freedom."**
-- Card line: "Your Partner in Creativity"
+- Slogan: **"Your partner in Creativity"** (confirmed by BrandOn, December 2026; also the business card line in the brandbook).
+- Former slogan (brandbook p7): "Creativity thrives only in freedom."
 - Website: brand-on.mn
 - About (page 9, usable as approved copy): founded in 2019 by three friends;
   emphasis on freedom and flexible work; as of 2025 an 8-person team; values

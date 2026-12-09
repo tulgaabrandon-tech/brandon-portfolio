@@ -6,6 +6,7 @@ quality: screen
 cover: red
 numbering: true
 include_examples: true
+draft: true                  # test edition: shows missing facts instead of failing
 sections: [cover, intro, capabilities, selected-work, clients, contact, closing]
 projects:
   status: [approved, example]

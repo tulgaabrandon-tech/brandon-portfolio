@@ -1,0 +1,35 @@
+# Source: reference/portfolio-2611.pdf p5. Case text translated from the Mongolian.
+# Context line from the founder poster (assets/founder.jpg): in business since 2008.
+name: { en: "Grown in our own soil" }
+client: "VIDAN"
+context: { en: "Mongolian vegetable and food producer, in business since 2008." }
+category: branding
+services: [Branding, Packaging design, Strategy, Marketing]
+year: null
+case:
+  challenge:
+    en: "Consumers thought VIDAN was an imported product. Its value as a Mongolian producer went unnoticed."
+  insight:
+    en: "When people decide whether to trust where a product comes from, they look at the person behind it more than the product."
+  idea:
+    en: "We made the founder the face of the brand and built the content strategy around one message: 'Grown in our homeland's soil'. The Save the Pig campaign then made the local origin even more convincing."
+  result:
+    en: "The perception that VIDAN is made in Mongolia took hold, and brand trust and awareness grew."
+result_status: needed
+highlight: null
+needed:
+  - "A concrete result: sales, share, survey figure or a client quote"
+cover: assets/founder.jpg
+gallery:
+  - assets/soil.jpg
+  - assets/pickles.jpg
+  - assets/beet-salad.jpg
+  - assets/pepper-salad.jpg
+  - assets/spoon.jpg
+  - assets/smoothie.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 90
+status: review
+layout:
+  - layout: case
+    images: [assets/founder.jpg, assets/soil.jpg, assets/pickles.jpg, assets/beet-salad.jpg, assets/spoon.jpg, assets/smoothie.jpg]
