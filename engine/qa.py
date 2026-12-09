@@ -15,7 +15,7 @@ import typst
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageStat
 
-from .fonts import ACCENT, ALLOWED, VF
+from . import fonts as fontlib
 from .library import ROOT
 
 MM = 72 / 25.4
@@ -25,7 +25,7 @@ EDGE_SAFE_MM = 5
 MONGOLIAN = set("ӨөҮү")
 
 
-def fonts_report(pdf: Path, errors: list):
+def fonts_report(pdf: Path, errors: list, allowed: dict):
     out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout.splitlines()[2:]
     names = set()
     for line in out:
@@ -35,7 +35,7 @@ def fonts_report(pdf: Path, errors: list):
         name = parts[0].split("+")[-1]
         names.add(name)
         emb = parts[-5] if len(parts) >= 5 else "?"
-        if not name.startswith(ALLOWED):
+        if name not in allowed:
             errors.append(f"font not allowed: {name}")
         if emb != "yes":
             errors.append(f"font not embedded: {name}")
@@ -57,7 +57,11 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
         if abs(page.rect.width - ew) > 0.5 or abs(page.rect.height - eh) > 0.5:
             errors.append(f"p{i}: size {page.rect.width:.1f} x {page.rect.height:.1f} pt, expected {ew:.1f} x {eh:.1f}")
 
-    font_names = fonts_report(pdf, errors)
+    inst = fontlib.installed()
+    tset = data["type"]
+    allowed = {ps: cmap for fam in {tset["family"], tset["sharp"], tset["hand"]}
+               for ps, cmap in inst.get(fam, {}).items()}
+    font_names = fonts_report(pdf, errors, allowed)
 
     # records left by the templates
     raw = typst.query(str(ROOT / "templates/main.typ"), "<qa>", field="value", **compile_args)
@@ -86,8 +90,7 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
                 warnings.append(f"p{r['page']}: {crop:.0%} of {name} cropped in '{r['id']}'")
 
     # text: Mongolian coverage, edge safety, folios
-    cmaps = {"Geologica": TTFont(VF).getBestCmap(), "MrsSaintDelafield": TTFont(ACCENT).getBestCmap()}
-    missing_glyphs = {k: set() for k in cmaps}
+    missing_glyphs: dict = {}
     all_text = ""
     trim = pymupdf.Rect(fmt["bleed_mm"] * MM, fmt["bleed_mm"] * MM,
                         ew - fmt["bleed_mm"] * MM, eh - fmt["bleed_mm"] * MM)
@@ -100,8 +103,11 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
         for block in page.get_text("dict")["blocks"]:
             for line in block.get("lines", []):
                 for span in line["spans"]:
-                    face = "MrsSaintDelafield" if "MrsSaintDelafield" in span["font"] else "Geologica"
-                    missing_glyphs[face] |= {c for c in span["text"] if c.strip() and ord(c) not in cmaps[face]}
+                    face = span["font"].split("+")[-1]
+                    cmap = allowed.get(face)
+                    if cmap is not None:
+                        missing_glyphs.setdefault(face, set()).update(
+                            c for c in span["text"] if c.strip() and ord(c) not in cmap)
         for b in page.get_text("blocks", flags=pymupdf.TEXT_ACCURATE_BBOXES):
             r = pymupdf.Rect(b[:4])
             if r.x0 < trim.x0 + safe or r.y0 < trim.y0 + safe or r.x1 > trim.x1 - safe or r.y1 > trim.y1 - safe:

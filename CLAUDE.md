@@ -11,10 +11,13 @@ This is a publishing system maintained over years, not a one-off document.
   the project's `notes.md`. Ask the user.
 - **Approval:** only `status: approved` projects reach client-facing editions.
   You may move a project to `review`; only the user approves.
-- **Typefaces:** Geologica for everything (built from `assets/fonts/geologica/Geologica-VF.ttf`),
-  plus Mrs Saint Delafield (`assets/fonts/mrs-saint-delafield/`) as a script accent
-  only: short notes, captions, "Watch the film", the one divider. Mrs Saint Delafield
-  is Latin only: never set Mongolian in it (QA fails the build). No other font.
+- **Typefaces:** set per edition through type sets in `design/tokens.yaml`
+  (`type: <set>` in the edition). `geologica`: Geologica + Mrs Saint Delafield
+  (both OFL, safe to send). `brand`: Gramatika Trial + Angers Script, used by the
+  English Dentsu edition at BrandOn's request; these are trial / personal-use files,
+  kept out of git, and marked `licensed: false` so a final edition refuses to build
+  until licensed files replace them. Script faces are Latin only: never set
+  Mongolian in them (QA fails the build). QA allows only the active set's fonts.
 - **Missing facts show, they don't vanish.** A `null` field renders as a red
   "Needed" note in `draft: true` editions and is listed on the closing "Open items"
   pages. A final edition (`draft: false`) refuses to build while any remain.

@@ -6,6 +6,7 @@ title: Portfolio
 prepared_for: Dentsu Japan
 language: en
 format: screen-16x9          # read on screen; 16:9 matches the current portfolio
+type: brand                  # Gramatika Trial + Angers Script (see design/tokens.yaml); geologica for the free set
 quality: screen
 cover: red
 numbering: true

@@ -163,6 +163,18 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                 if isinstance(v, dict) and any(v.values()) and not v.get(lang):
                     warnings.append(f"{p.id}: {key} has no {lang} text, other language used")
     fonts.build()
+    tokens = load_yaml(ROOT / "design/tokens.yaml")["type"]
+    set_name = edition.get("type") or tokens["default"]
+    tset = dict(tokens["sets"][set_name])
+    inst = fonts.installed()
+    absent = [f for f in {tset["family"], tset["sharp"], tset["hand"]} if f not in inst]
+    if absent:
+        raise SystemExit(f"type set '{set_name}': no font files for {', '.join(sorted(absent))}.\n"
+                         f"  Put the .otf/.ttf files in assets/fonts/<folder>/ "
+                         f"({', '.join(tset.get('folders', []))}) or choose another set with `type:`.\n"
+                         f"  Families found: {', '.join(sorted(inst))}")
+    if not tset.get("licensed", True):
+        warnings.append(f"fonts: {tset.get('note', 'unlicensed fonts')}")
     page_long = max(fmt["width_mm"], fmt["height_mm"]) + 2 * fmt["bleed_mm"]
     pages = []
     planned = section_pages(edition, agency, clients, labels, lang, warnings, today, fmt)
@@ -189,6 +201,8 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                                        edition["projects"].get("max_pages_per_project") or 8, fmt)
 
     draft = bool(edition.get("draft"))
+    if not tset.get("licensed", True):
+        pages[0].setdefault("needed_items", []).append(tset.get("note", "Licensed font files"))
     open_items = [{"page": n, "what": pg.get("name") or pg.get("title") or pg["layout"], "items": pg["needed_items"]}
                   for n, pg in enumerate(pages, 1) if pg.get("needed_items")]
     if draft and open_items:   # appendix: three columns per page, split so each fits
@@ -211,6 +225,8 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     work.mkdir(parents=True, exist_ok=True)
     data = {"title": f"BrandOn Creative House: {edition.get('title', 'Portfolio')}",
             "lang": lang, "numbering": edition["numbering"], "draft": draft,
+            "type": {**{k: tset[k] for k in ("family", "sharp", "hand")},
+                     "hand_scale": tset.get("hand_scale", 1.0)},
             "labels": {"needed": labels["needed"], "draft": labels["draft"], "watch": labels["watch"],
                        "services": labels["case"]["services"]},
             "format": fmt, "pages": pages}

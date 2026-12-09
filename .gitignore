@@ -3,3 +3,7 @@ build/
 __pycache__/
 .DS_Store
 output/*.pdf
+
+# Trial and personal-use fonts: never commit or share them
+assets/fonts/gramatika/
+assets/fonts/angers-script/

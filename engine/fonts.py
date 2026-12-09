@@ -15,8 +15,8 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parents[1]
 VF = ROOT / "assets/fonts/geologica/Geologica-VF.ttf"
 OUT = ROOT / "build/fonts"
-ACCENT = ROOT / "assets/fonts/mrs-saint-delafield/MrsSaintDelafield-Regular.ttf"
-ALLOWED = ("Geologica", "MrsSaintDelafield")   # PostScript name prefixes QA accepts
+FONTS = ROOT / "assets/fonts"
+FILE_EXT = {".ttf", ".otf"}
 
 WEIGHTS = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular",
            500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
@@ -49,8 +49,29 @@ def build():
             rename(f, family, style)
             f["OS/2"].usWeightClass = w
             f.save(target)
-    shutil.copy2(ACCENT, OUT / ACCENT.name)
+    # every other font file is used as delivered
+    for f in FONTS.glob("*/*"):
+        if f.suffix.lower() in FILE_EXT and f != VF:
+            target = OUT / f.name
+            if not target.exists() or target.stat().st_mtime < f.stat().st_mtime:
+                shutil.copy2(f, target)
     return OUT
+
+
+def family_of(font: TTFont) -> str:
+    name = font["name"]
+    return str(name.getDebugName(16) or name.getDebugName(1))
+
+
+def installed() -> dict:
+    """family name -> {postscript name: cmap} for every font in build/fonts."""
+    out: dict = {}
+    for f in sorted(OUT.glob("*")):
+        if f.suffix.lower() in FILE_EXT:
+            font = TTFont(f, lazy=True)
+            ps = str(font["name"].getDebugName(6))
+            out.setdefault(family_of(font), {})[ps] = font.getBestCmap()
+    return out
 
 
 if __name__ == "__main__":

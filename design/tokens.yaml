@@ -11,9 +11,28 @@ colour:
   paper: "#FFFFFF"      # page ground; brandbook surfaces are pure white
 
 type:
-  family: "Geologica"
-  family_sharp: "Geologica Sharp"   # numerals, folios, data
-  family_hand: "Mrs Saint Delafield" # script accent: notes, captions, the one divider. Latin only, never Mongolian
+  # Type sets. An edition picks one with `type: <name>`; otherwise `default`.
+  # family: titles and text. sharp: numerals, folios, data. hand: script accent
+  # (notes, captions, the one divider; Latin only, never Mongolian).
+  # Font files live in assets/fonts/<folder>/ and are found by their family name.
+  # licensed: false marks fonts we may not ship (trial or personal-use files): the
+  # build warns, lists it under Open items, and a final edition refuses to build.
+  default: geologica
+  sets:
+    geologica:
+      family: "Geologica"
+      sharp: "Geologica Sharp"
+      hand: "Mrs Saint Delafield"
+      hand_scale: 1.6     # this script draws small; scales every script size
+      licensed: true
+    brand:            # brandbook typeface + the script from the previous portfolio
+      family: "Gramatika Trial"
+      sharp: "Gramatika Trial"
+      hand: "Angers Script"
+      hand_scale: 1.0     # tune once the files are in
+      licensed: false
+      note: "Gramatika Trial and Angers Script (personal-use) files: internal preview only. Buy Gramatika (Lettersoup) and the Angers Script commercial licence (Khurasan) before sending."
+      folders: [gramatika, angers-script]
   weights: { light: 200, text: 300, regular: 400, medium: 500, bold: 700, black: 900 }
 
 format:
