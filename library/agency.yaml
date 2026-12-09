@@ -10,8 +10,11 @@ city: { en: "Ulaanbaatar, Mongolia", mn: "Улаанбаатар, Монгол �
 slogan:
   en: "Your partner in Creativity"
   mn: null
+slogan_accent:           # the one word set in the script face, as in BrandOn's own usage
+  en: "Creativity"
+  mn: null
 slogan_display:          # "\n" marks a line break on large layouts (cover)
-  en: "Your partner\nin Creativity"
+  en: "Your partner in\nCreativity"
   mn: null
 # Former line from the brandbook (p7), kept for reference: "Creativity thrives only in freedom."
 

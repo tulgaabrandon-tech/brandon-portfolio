@@ -14,37 +14,47 @@
   at(cx(5), -rel(0.14), logo("mark", variant: if bg == "red" { "white" } else { "red" }, height: rel(1.25)))
   at(M, M, logo("logotype", variant: "white", height: rel(0.035)))
   let meta = (get(p, "title"), get(p, "edition_label"), get(p, "city")).filter(x => x != none)
-  at(M, M + rel(0.06), block(width: span(4), label(fill: white, meta.join(linebreak()))))
+  at(M, M + rel(0.06), block(width: span(4), text(font: sans, size: 8.5pt, weight: 500, fill: white, meta.join(linebreak()))))
   if get(p, "prepared_for") != none {
     at(M, M + rel(0.16), block(width: span(4), {
-      label(fill: white, get(p, "prepared_label", d: "Prepared for"))
-      linebreak()
-      hand(p.prepared_for, size: 20pt, fill: white)
+      block(below: 2mm, label(fill: white, get(p, "prepared_label", d: "Prepared for")))
+      text(font: sans, size: 15pt, weight: 700, fill: white, p.prepared_for)
     }))
   }
   if get(p, "slogan") != none {
+    // Bottom margin doubled: the script word's descenders hang below the baseline.
     let h = rel(0.42)
-    at(M, H - M - h, frame(span(6), h, align(bottom,
-      display(p.slogan, size: rel(0.088), fill: white)), id: "cover slogan"))
+    at(M, H - 2 * M - h, frame(span(6), h, align(bottom,
+      accented(p.slogan, get(p, "accent"), size: rel(0.08), fill: white)), id: "cover slogan"))
   }
 }
 
 // ---- Intro: agency name in Black, about text in light (brandbook p9) ----------------
 #let intro(p) = {
+  // Reading order: mark, headline (left), story (right, same top line), capabilities row (bottom).
   ground("white")
-  at(M, M, logo("mark", height: rel(0.09)))
-  let h = rel(0.42)
-  at(M, H - M - h, frame(span(6), h, align(bottom, display(p.headline, size: rel(0.09))), id: "intro headline"))
+  at(M, M, logo("mark", height: rel(0.07)))
+  let top = M + rel(0.17)
+  let has-items = get(p, "items") != none and p.items.len() > 0
+  let row-h = if has-items { 24mm } else { 0mm }
+  let avail = H - M - row-h - top - 8mm
+  at(M, top, frame(span(6) - G, avail, display(p.headline, size: rel(0.075)), id: "intro headline"))
   if get(p, "body") != none {
-    at(cx(7), M, frame(span(5), H - 2 * M - 6mm, {
-      body(size: 13pt, weight: 200, paras(p.body))
-      if get(p, "items") != none and p.items.len() > 0 {
-        v(7mm)
-        text(font: sans, size: 7pt, weight: 700, fill: red, p.items_label)
-        v(2mm, weak: true)
-        body(size: 10pt, weight: 600, p.items.join(linebreak()))
-      }
-    }, id: "intro body"))
+    at(cx(7), top + 1.5mm, frame(span(5), avail, body(size: 11.5pt, weight: 300, paras(p.body)), id: "intro body"))
+  }
+  if has-items {
+    let y = H - M - row-h
+    at(M, y, line(length: W - 2 * M, stroke: 0.5pt + ink))
+    at(M, y + 3mm, text(font: sans, size: 7.5pt, weight: 700, fill: red, p.items_label))
+    let n = p.items.len()
+    let cw = (W - 2 * M - G * (n - 1)) / n
+    for (i, it) in p.items.enumerate() {
+      at(M + i * (cw + G), y + 10mm, block(width: cw, {
+        num(size: 8pt, weight: 700, fill: red, if i < 9 { "0" + str(i + 1) } else { str(i + 1) })
+        v(1.2mm, weak: true)
+        body(size: 11pt, weight: 600, it)
+      }))
+    }
   }
   folio()
 }
@@ -237,8 +247,8 @@
   let s = rel(0.14)
   at((W - s) / 2, (H - s) / 2 - rel(0.06), logo("mark", height: s))
   if get(p, "slogan") != none {
-    at(M, H / 2 + rel(0.1), block(width: W - 2 * M, align(center,
-      text(font: sans, size: 14pt, weight: 700, fill: white, p.slogan))))
+    at(M, H / 2 + rel(0.08), block(width: W - 2 * M, align(center,
+      accented(p.slogan, get(p, "accent"), size: 18pt, fill: white))))
   }
 }
 
@@ -266,7 +276,7 @@
   })
   at(M, case-top.title, frame(case-text-w, 26mm, case-title(p.name), id: "case title"))
   at(M, case-top.ctx, frame(case-text-w, 11mm,
-    if get(p, "context") != none { body(size: 9.5pt, weight: 500, p.context) } else { needed("one line on who the client is") },
+    if get(p, "context") != none { body(size: 11pt, weight: 300, p.context) } else { needed("one line on who the client is") },
     id: "case context"))
   at(M, case-top.services, frame(case-text-w, 6mm,
     if get(p, "services") != none { label(fill: mid, D.labels.services + ":  " + p.services) } else { needed("services") },
@@ -280,20 +290,20 @@
   let tb = if has-film { H - M - 23mm } else { H - M - 6mm }
   at(M, case-top.blocks, frame(case-text-w, tb - case-top.blocks, {
     for b in p.blocks {
-      text(font: sans, size: 7pt, weight: 700, fill: red, b.label)
-      v(1.2mm, weak: true)
+      text(font: sans, size: 7.5pt, weight: 700, fill: red, b.label)
+      v(1.4mm, weak: true)
       if b.label == p.blocks.last().label and get(p, "highlight") != none {
         grid(columns: (auto, 1fr), column-gutter: 3mm, align: (left + bottom, left + bottom),
-          num(size: 30pt, weight: 900, fill: red, p.highlight.figure),
-          pad(bottom: 1.6mm, body(size: 8pt, weight: 600, p.highlight.label)))
+          num(size: 34pt, weight: 900, fill: red, p.highlight.figure),
+          pad(bottom: 1.8mm, body(size: 9.5pt, weight: 700, p.highlight.label)))
         v(1.6mm, weak: true)
       }
-      if b.text != none { body(size: 8.5pt, b.text) } else { needed(lower(b.label)) }
+      if b.text != none { body(size: 9.5pt, weight: 400, b.text) } else { needed(lower(b.label)) }
       if b.label == p.blocks.last().label and get(p, "result_vague", d: false) and D.draft {
         v(1.2mm, weak: true)
         needed("a concrete result: a number, a client quote or a specific outcome")
       }
-      v(4mm, weak: true)
+      v(3.4mm, weak: true)
     }
   }, id: "case text"))
   if has-film { at(M, H - M - 19mm, block(width: case-text-w, film-block(p.film))) }
@@ -315,7 +325,7 @@
     label((get(p, "client"), p.name).filter(x => x != none).join("  /  "))
   })
   if get(p, "caption") != none {
-    at(M, case-top.title, block(width: W - 2 * M, hand(p.caption, size: 22pt)))
+    at(M, case-top.title + 1mm, block(width: W - 2 * M, text(font: sans, size: 20pt, weight: 300, fill: ink, tracking: -0.01em, p.caption)))
   }
   for (i, t) in p.tiles.enumerate() { tile(t, id: "wall tile " + str(i + 1)) }
   folio()
@@ -362,7 +372,7 @@
   ground("black")
   at(M, case-top.meta, label(fill: white, p.title))
   let f = p.film
-  at(M, H * 0.3, hand(p.watch, size: 46pt, fill: white))
+  at(M, H * 0.3, display(p.watch, size: 40pt, fill: white))
   if f != none and f.url != none {
     at(W - M - 60mm, H * 0.28, link(f.url, play-icon(d: 60mm)))
     at(M, H - M - 30mm, block(width: span(6), film-block(f, fill: white, qr-size: 24mm)))
@@ -376,7 +386,9 @@
 #let divider(p) = {
   ground("black")
   at(M, M, logo("lockup", variant: "white", height: 14mm))
-  at(M - 2mm, H * 0.42, block(width: W, hand(p.text, size: 110pt)))
+  // Script is reserved for the slogan word: section titles stay in the sans display cut.
+  at(M, H - M - 40mm, block(width: W - 2 * M, display(p.text, size: 72pt, fill: white)))
+  at(M, H - M - 52mm, line(length: span(1), stroke: 2pt + red))
   folio(fill: white)
 }
 
@@ -407,7 +419,7 @@
   col(9, p.tz_label, {
     num(size: 34pt, weight: 900, "UTC+8")
     v(1mm)
-    hand("one hour behind Tokyo", size: 13pt)
+    text(font: sans, size: 12pt, weight: 700, fill: red, "One hour behind Tokyo")
     v(3mm)
     if p.time_zone != none { body(size: 9pt, p.time_zone) }
   })
@@ -451,7 +463,9 @@
   ground("red")
   at(M, M, logo("lockup", variant: "white", height: 14mm))
   at(M, H * 0.3, display(p.title, size: 44pt, fill: white))
-  if get(p, "slogan") != none { at(M, H * 0.3 + 20mm, hand(p.slogan, size: 22pt, fill: white)) }
+  if get(p, "slogan") != none {
+    at(cx(6), H * 0.3 - 6mm, block(width: span(6), accented(p.slogan, get(p, "accent"), size: 30pt, fill: white)))
+  }
   let n = p.lines.len()
   at(M, H * 0.66, block(width: W - 2 * M, grid(columns: (1fr,) * n, column-gutter: G,
     ..p.lines.map(l => {

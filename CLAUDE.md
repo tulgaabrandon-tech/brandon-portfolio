@@ -18,6 +18,9 @@ This is a publishing system maintained over years, not a one-off document.
   kept out of git, and marked `licensed: false` so a final edition refuses to build
   until licensed files replace them. Script faces are Latin only: never set
   Mongolian in them (QA fails the build). QA allows only the active set's fonts.
+- **The script face is used once: the accent word of the slogan** (`slogan_accent`,
+  "Creativity"), on the cover and the contact page. Every other title, caption and
+  call to action is set in the sans. Do not add new script uses.
 - **Missing facts show, they don't vanish.** A `null` field renders as a red
   "Needed" note in `draft: true` editions and is listed on the closing "Open items"
   pages. A final edition (`draft: false`) refuses to build while any remain.

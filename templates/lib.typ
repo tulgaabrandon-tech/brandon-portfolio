@@ -52,7 +52,7 @@
   font: sans, size: size, weight: weight, fill: fill)[#set par(leading: 0.6em, spacing: 1.1em); #t]
 // paragraphs from a list of strings
 #let paras(list) = list.map(x => [#x]).join(parbreak())
-#let label(t, fill: ink) = text(font: sans, size: 6.5pt, weight: 600, tracking: 0.02em, fill: fill, t)
+#let label(t, fill: ink) = text(font: sans, size: 7pt, weight: 600, tracking: 0.02em, fill: fill, t)
 #let num(t, size: 8pt, weight: 700, fill: ink) = text(font: sharp, size: size, weight: weight,
   fill: fill, number-type: "lining", number-width: "tabular", t)
 
@@ -150,8 +150,7 @@
     image(f.qr, width: qr-size),
     {
       let c = if fill == ink { red } else { white }
-      box(hand(D.labels.watch, size: 16pt, fill: c))
-      box(text(font: sans, size: 11pt, fill: c, " →"))
+      text(font: sans, size: 9pt, weight: 700, fill: c, D.labels.watch + "  →")
       v(1mm)
       text(font: sans, size: 7pt, weight: 600, fill: fill, f.title)
       linebreak()
@@ -167,3 +166,14 @@
 // Folio with the draft mark added in draft editions.
 #let folio-base = folio
 #let folio(fill: ink, running: none) = { folio-base(fill: fill, running: running); draft-mark(fill: if fill == ink { red } else { fill }) }
+
+// Display line with one word in the script face (the slogan: "Your partner in *Creativity*").
+// The script word sits on the same baseline; scaled up so its x-height reads with the sans.
+#let accented(t, accent, size: 40pt, fill: ink, scale: 1.2) = {
+  if accent == none or not t.contains(accent) { return display(t, size: size, fill: fill) }
+  let parts = t.split(accent)
+  text(font: sans, size: size, weight: 900, fill: fill, tracking: -0.03em)[
+    #set par(leading: if parts.at(0).ends-with("\n") { 1.1em } else { 0.3em })
+    #lines(parts.at(0))#text(font: handf, weight: 400, tracking: 0em, size: size * scale,
+      spacing: D.type.at("hand_spacing", default: 1.0) * 100%, accent)#lines(parts.slice(1).join(accent))]
+}

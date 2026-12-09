@@ -35,6 +35,7 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=N
         if s == "cover":
             pages.append({"layout": "cover", "variant": edition["cover"],
                           "slogan": text(agency.get("slogan_display") or agency.get("slogan"), lang),
+                          "accent": text(agency.get("slogan_accent"), lang),
                           "title": f"{edition.get('title', 'Portfolio')} {today.year}",
                           "city": text(agency.get("city"), lang),
                           "prepared_for": edition.get("prepared_for"),
@@ -121,10 +122,11 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=N
                 if not v:
                     needed.append({"person": "Named contact person", "email": "Email address"}.get(key, key))
             pages.append({"layout": "contact", "title": labels["contact"], "lines": lines,
-                          "slogan": text(agency.get("slogan"), lang),
+                          "slogan": text(agency.get("slogan_display") or agency.get("slogan"), lang),
+                          "accent": text(agency.get("slogan_accent"), lang),
                           "city": text(agency.get("city"), lang), "needed_items": needed})
         elif s == "closing":
-            pages.append({"layout": "closing", "slogan": text(agency.get("slogan"), lang)})
+            pages.append({"layout": "closing", "slogan": text(agency.get("slogan"), lang), "accent": text(agency.get("slogan_accent"), lang)})
         else:
             raise SystemExit(f"unknown section '{s}' in edition")
     return pages
