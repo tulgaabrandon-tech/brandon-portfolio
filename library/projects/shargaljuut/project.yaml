@@ -7,15 +7,11 @@ services: null
 year: null
 case: { challenge: null, insight: null, idea: null, result: null }
 films:
-  - { title: { en: "Shargaljuut TVC" }, url: "https://www.facebook.com/reel/1018290124618095" }
-needed:
-  - "Context line: who the client is"
-  - "Case text: challenge, insight, idea, result"
-  - "Images: key visuals or TVC stills"
+  - { title: { en: "Shargaljuut TVC" }, url: "https://www.facebook.com/reel/1018290124618095", still: null }
+needed: []
+# Only a film so far: it appears on the video page, with no case page.
 gallery: []
 source_pdf: null
 priority: 74
 status: review
-layout:
-  - layout: case
-    images: []
+layout: []

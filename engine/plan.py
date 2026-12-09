@@ -196,21 +196,24 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
         kind = item["layout"]
         ims = [images[x] for x in item.get("images") or []]
         if kind == "case":
-            blocks = []
+            # Only what the project has: empty blocks are left out, not flagged.
             case = d.get("case") or {}
-            for key, lab in BLOCKS:
-                blocks.append({"label": L[lab], "text": text(case.get(key), lang)})
+            blocks = [{"label": L[lab], "key": key, "text": text(case.get(key), lang)}
+                      for key, lab in BLOCKS if text(case.get(key), lang)]
             hl = d.get("highlight")
+            stats = [{"figure": str(st["figure"]), "label": text(st["label"], lang)} for st in d.get("stats") or []]
             x, y, w, h = case_area(g)
-            tiles = mosaic(ims, x, y, w, h, g.G)
-            if tiles and f and f["url"]:
+            band = 30 if stats else 0          # stats row under the images
+            tiles = mosaic(ims, x, y, w, h - band, g.G)
+            page_film = f if f and f["url"] else None
+            if tiles and page_film:
                 big = max(tiles, key=lambda t: t["w"] * t["h"])
-                big["link"] = f["url"]
+                big["link"] = page_film["url"]
             pages.append({**head, "layout": "case", "blocks": blocks, "tiles": tiles,
-                          "area": {"x": x, "y": y, "w": w, "h": h},
+                          "area": {"x": x, "y": y, "w": w, "h": h - band},
+                          "stats": stats, "stats_y": (max(t["y"] + t["h"] for t in tiles) + 8 if tiles else y + h - band + 8) if stats else None,
                           "highlight": {"figure": hl["figure"], "label": text(hl["label"], lang)} if hl else None,
-                          "result_vague": d.get("result_status") == "needed",
-                          "film": f})
+                          "film": page_film})
         elif kind == "wall":
             top = g.M + g.H * 0.17
             tiles = mosaic(ims, g.M, top, g.W - 2 * g.M, g.H - top - g.M - 3, g.G)
@@ -230,4 +233,6 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
                 cols.append({"name": grp["name"], "note": text(grp.get("note"), lang), "x": x,
                              "w": cw, "tiles": tiles})
             pages.append({**head, "layout": "brands", "groups": cols, "top": top})
+    for pg in pages[1:]:          # open items are listed once, on the project's first page
+        pg["needed_items"] = []
     return pages

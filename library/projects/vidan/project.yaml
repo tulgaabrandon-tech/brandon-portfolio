@@ -17,8 +17,7 @@ case:
     en: "The perception that VIDAN is made in Mongolia took hold, and brand trust and awareness grew."
 result_status: needed
 highlight: null
-needed:
-  - "A concrete result: sales, share, survey figure or a client quote"
+needed: []
 cover: assets/founder.jpg
 gallery:
   - assets/soil.jpg

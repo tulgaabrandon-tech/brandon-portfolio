@@ -16,8 +16,7 @@ case:
   result:
     en: "A brand that stands apart from its competitors, with a modern, recognisable look aimed at export markets."
 result_status: needed
-needed:
-  - "A concrete result: export listings, markets entered, sales, or a client quote"
+needed: []
 cover: assets/pouch.jpg
 gallery:
   - assets/butter.jpg

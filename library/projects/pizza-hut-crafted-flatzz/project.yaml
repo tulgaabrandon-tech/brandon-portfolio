@@ -15,12 +15,8 @@ case:
   result: null                    # NEEDED: a number, a client quote or a specific outcome
 highlight: null
 films:
-  - { title: { en: "Crafted Flatzz TVC" }, url: null }     # NEEDED: link (brief: [LINK NEEDED])
+  - { title: { en: "Crafted Flatzz TVC" }, url: null, still: null }     # NEEDED: link (brief: [LINK NEEDED])
 needed:
-  - "Services: what BrandOn did on this campaign"
-  - "Challenge and insight, two lines each"
-  - "A concrete result"
-  - "TVC link, ideally unlisted YouTube or Vimeo"
   - "Higher resolution posters (current files are 350 to 1050 px wide)"
 cover: assets/hero-lunch.jpg
 gallery:

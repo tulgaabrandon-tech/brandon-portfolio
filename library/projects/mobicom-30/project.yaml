@@ -18,7 +18,6 @@ case:
 result_status: needed             # current line is not concrete (CEO brief item 11)
 highlight: null
 needed:
-  - "A concrete result: where the logo ran, how many touchpoints, or a client quote"
   - "Clean mockups without Lorem ipsum (laptop and slides tile removed)"
   - "Higher resolution mockups (current files are about 580 px wide)"
 cover: assets/mugs.jpg

@@ -49,13 +49,18 @@ unless the user asks for a redesign. Earlier explorations are in `explorations/`
 
 ## Case system (Dentsu edition onward)
 
-Projects with a `layout:` list using `case`, `wall` or `brands` pages use one title
-font and one fixed position for title and text on every case page: text column on
-columns 1 to 4 (client, title, context line, services, Challenge / Insight /
-Solution / Result, film block with QR), image mosaic to the right (planned in
-`engine/compose.py`). Fields: `context` (one line on who the client is), `case`,
-`highlight` (big result figure), `result_status: needed` (flags a vague result),
-`films` (url gets a QR, short URL and a clickable play tile), `needed` (open items).
+Projects with a `layout:` list using `case`, `wall` or `brands` pages share one title
+font and one title position. **Every project gets the page its material supports:
+no field is required.** The case text column (columns 1 to 4) shows only what the
+project has: context line, services, then whichever of Challenge / Insight /
+Solution / Result exist. A single block becomes a larger statement. `highlight`
+adds a big figure, `stats` adds a row of figures under the images, a film with a
+url adds the QR block. Pick per project: `case` (text + mosaic), `wall` (posters
+and content with one caption line), `brands` (several small identities). A
+project with only a film gets `layout: []` and appears on the video page alone.
+The `videos` section (after `selected-work`) lists every film of the chosen
+projects: `films: [{title, url, still}]`, empty screenshot or link slots show as
+Needed in draft. `needed` lists real open asks only (links, files, confirmations).
 `editions/dentsu-japan.yaml` is the reference edition.
 
 ## Commands

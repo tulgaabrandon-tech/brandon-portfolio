@@ -15,8 +15,6 @@ case:
   result: null
 needed:
   - "The AI-friendly angle (CEO brief item 6): how the system is built so it can be extended and produced with AI tools, in two or three facts"
-  - "Challenge and insight"
-  - "A concrete result"
   - "Confirm the context line"
 cover: assets/logo-solid.jpg
 gallery:

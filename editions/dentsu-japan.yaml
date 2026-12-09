@@ -20,6 +20,7 @@ sections:
   - showreel
   - divider                  # section divider (set in the sans; script is only for the slogan word)
   - selected-work
+  - videos                   # every film: screenshot, QR, link (right after the branding page)
   - clients
   - how-we-work
   - contact
@@ -34,7 +35,7 @@ projects:
     - mobicom-content
     - vidan
     - vidan-save-the-pig
-    - vidan-brown-heart
+    - vidan-velvet-heart
     - hairan
     - school-no-3
     - milkman

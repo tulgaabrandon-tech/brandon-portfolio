@@ -13,8 +13,6 @@ case:
     en: "A friendly wordmark in milk blue and cream that reads from across the street, carried through the delivery van, shop sign, packaging, delivery bags, business cards and product photography."
   result: null
 needed:
-  - "Short case: the problem in one line"
-  - "A concrete result"
   - "Confirm the context line"
 cover: assets/van.jpg
 gallery:

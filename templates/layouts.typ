@@ -268,53 +268,102 @@
 )
 #let case-title(t) = display(t, size: 30pt, leading: 0.22em)
 
-#let case-head(p) = {
-  let meta = (get(p, "no"), get(p, "client")).filter(x => x != none)
-  at(M, case-top.meta, {
-    if get(p, "no") != none { num(size: 7pt, fill: red, p.no); h(3mm) }
-    if get(p, "client") != none { label(p.client) }
-  })
-  at(M, case-top.title, frame(case-text-w, 26mm, case-title(p.name), id: "case title"))
-  at(M, case-top.ctx, frame(case-text-w, 11mm,
-    if get(p, "context") != none { body(size: 11pt, weight: 300, p.context) } else { needed("one line on who the client is") },
-    id: "case context"))
-  at(M, case-top.services, frame(case-text-w, 6mm,
-    if get(p, "services") != none { label(fill: mid, D.labels.services + ":  " + p.services) } else { needed("services") },
-    id: "case services"))
-}
+#let case-meta(p) = at(M, case-top.meta, {
+  if get(p, "no") != none { num(size: 7pt, fill: red, p.no); h(3mm) }
+  if get(p, "client") != none { label(p.client) }
+})
 
+// Case page. Title always sits at the same place; everything under it flows and
+// shows only what the project has. One block of text alone becomes a statement.
 #let case(p) = {
   ground("white")
-  case-head(p)
+  case-meta(p)
   let has-film = get(p, "film") != none
   let tb = if has-film { H - M - 23mm } else { H - M - 6mm }
-  at(M, case-top.blocks, frame(case-text-w, tb - case-top.blocks, {
-    for b in p.blocks {
-      text(font: sans, size: 7.5pt, weight: 700, fill: red, b.label)
-      v(1.4mm, weak: true)
-      if b.label == p.blocks.last().label and get(p, "highlight") != none {
-        grid(columns: (auto, 1fr), column-gutter: 3mm, align: (left + bottom, left + bottom),
-          num(size: 34pt, weight: 900, fill: red, p.highlight.figure),
-          pad(bottom: 1.8mm, body(size: 9.5pt, weight: 700, p.highlight.label)))
-        v(1.6mm, weak: true)
+  let hl = get(p, "highlight")
+  let statement = p.blocks.len() == 1 and hl == none
+  let highlight-block = if hl != none {
+    grid(columns: (auto, 1fr), column-gutter: 3mm, align: (left + bottom, left + bottom),
+      num(size: 30pt, weight: 900, fill: red, hl.figure),
+      pad(bottom: 1.8mm, body(size: 9.5pt, weight: 700, hl.label)))
+    v(1.6mm, weak: true)
+  }
+  at(M, case-top.title, frame(case-text-w, tb - case-top.title, {
+    case-title(p.name)
+    v(5mm, weak: true)
+    if get(p, "context") != none { body(size: 11pt, weight: 300, p.context); v(2.5mm, weak: true) }
+    if get(p, "services") != none { label(fill: mid, D.labels.services + ":  " + p.services) }
+    v(8mm, weak: true)
+    if statement {
+      text(font: sans, size: 13pt, weight: 300, fill: ink)[#set par(leading: 0.62em); #p.blocks.first().text]
+    } else {
+      for b in p.blocks {
+        text(font: sans, size: 7.5pt, weight: 700, fill: red, b.label)
+        v(1.4mm, weak: true)
+        if b.key == "result" and hl != none { highlight-block }
+        body(size: 9.5pt, weight: 400, b.text)
+        v(3.4mm, weak: true)
       }
-      if b.text != none { body(size: 9.5pt, weight: 400, b.text) } else { needed(lower(b.label)) }
-      if b.label == p.blocks.last().label and get(p, "result_vague", d: false) and D.draft {
-        v(1.2mm, weak: true)
-        needed("a concrete result: a number, a client quote or a specific outcome")
-      }
-      v(3.4mm, weak: true)
+      if hl != none and not p.blocks.any(b => b.key == "result") { highlight-block }
     }
   }, id: "case text"))
   if has-film { at(M, H - M - 19mm, block(width: case-text-w, film-block(p.film))) }
-  if p.tiles.len() > 0 {
-    for (i, t) in p.tiles.enumerate() { tile(t, id: "case tile " + str(i + 1)) }
-  } else {
+  for (i, t) in p.tiles.enumerate() { tile(t, id: "case tile " + str(i + 1)) }
+  let stats = get(p, "stats", d: ())
+  if stats.len() > 0 {
     let a = p.area
-    at(a.x * 1mm, a.y * 1mm, rect(width: a.w * 1mm, height: a.h * 1mm, fill: rgb("#F2F1EE"),
-      align(center + horizon, needed("images or film stills"))))
+    let n = stats.len()
+    let cw = (a.w * 1mm - G * (n - 1)) / n
+    for (i, st) in stats.enumerate() {
+      at(a.x * 1mm + i * (cw + G), p.stats_y * 1mm, block(width: cw, {
+        num(size: 26pt, weight: 900, fill: red, st.figure)
+        v(1mm, weak: true)
+        body(size: 8.5pt, weight: 500, st.label)
+      }))
+    }
   }
   folio(running: none)
+}
+
+// Every film on one page: screenshot, title, QR and short link. Empty slots show
+// what is still to add (draft editions only).
+#let videos(p) = {
+  ground("white")
+  at(M, case-top.meta, logo("mark", height: 9mm))
+  at(M, case-top.title + 6mm, case-title(p.title))
+  let y0 = M + 36mm
+  let cols = 2
+  let cw = (W - 2 * M - G * 2) / cols
+  let sw = 64mm
+  let sh = sw * 9 / 16
+  let rh = sh + 6mm
+  for (i, vd) in p.items.enumerate() {
+    let x = M + calc.rem(i, cols) * (cw + G * 2)
+    let y = y0 + calc.floor(i / cols) * rh
+    let shot = if vd.still != none {
+      let s = img(vd.still, sw, sh, fit: "cover", id: "video " + str(i + 1))
+      if vd.url != none { link(vd.url, { s; place(center + horizon, play-icon(d: 12mm)) }) } else { s }
+    } else {
+      rect(width: sw, height: sh, fill: rgb("#F2F1EE"), stroke: none,
+        align(center + horizon, if D.draft { needed(D.labels.screenshot) }))
+    }
+    at(x, y, shot)
+    at(x + sw + 5mm, y, block(width: cw - sw - 5mm, height: sh, {
+      if vd.client != none { label(fill: mid, vd.client); v(1.2mm, weak: true) }
+      text(font: sans, size: 12pt, weight: 800, fill: ink, vd.title)
+      v(3mm, weak: true)
+      if vd.url != none {
+        link(vd.url, grid(columns: (17mm, 1fr), column-gutter: 4mm, align: (left + top, left + bottom),
+          image(vd.qr, width: 17mm),
+          {
+            text(font: sans, size: 9pt, weight: 700, fill: red, D.labels.watch + "  →")
+            linebreak()
+            text(font: sans, size: 7.5pt, weight: 300, fill: ink, vd.short)
+          }))
+      } else if D.draft { needed(D.labels.link) }
+    }))
+  }
+  folio()
 }
 
 // Posters and content: label at the case title position, handwritten caption, mosaic.
@@ -507,6 +556,6 @@
 }
 
 #let LAYOUTS = LAYOUTS + (
-  case: case, wall: wall, brands: brands, awards: awards, showreel: showreel, divider: divider,
+  case: case, videos: videos, wall: wall, brands: brands, awards: awards, showreel: showreel, divider: divider,
   howwework: howwework, clients: clients2, contact: contact2, openitems: openitems,
 )

@@ -1,7 +1,7 @@
 # Source: campaign summary images from the agency, Dec 2026 (source/*.jpg, Mongolian).
 # English translated from them; the Mongolian is the agency's own text.
-# "Хүрэн манжин" is translated as beetroot: confirm.
-name: { en: "Brown Heart", mn: "Хүрэн зүрх" }
+# "Хүрэн зүрх" is Velvet Heart in English (agency). "Хүрэн манжин" translated as beetroot: confirm.
+name: { en: "Velvet Heart", mn: "Хүрэн зүрх" }
 client: "VIDAN"
 context: { en: "Mongolian vegetable and food producer, in business since 2008." }
 category: campaign
@@ -13,21 +13,25 @@ case:
     mn: "Монгол Улсад зүрх судасны өвчин нас баралтын тэргүүлэх шалтгаан болж, өвчлөл жил ирэх тусам залуужиж байна. Харин зүрхний эрүүл мэндийг дэмжих шим тэжээлээр баялаг хүрэн манжин хүмүүсийн өдөр тутмын хэрэглээнд төдийлөн нэвтрээгүй хэвээр байна."
   insight: null
   idea:
-    en: "With our long-time partner VIDAN we launched Brown Heart, a national programme to support heart health every day and build preventive habits, run with the Don't Forget the Heart project."
+    en: "With our long-time partner VIDAN we launched Velvet Heart, a national programme to support heart health every day and build preventive habits, run with the Don't Forget the Heart project."
     mn: "Бид олон жилийн хамтрагч VIDAN брэндтэйгээ нэгдэн, зүрх, судасны эрүүл мэндийг өдөр тутам дэмжих, зүрхний эрүүл мэндийн талаарх мэдлэгийг нэмэгдүүлэх, урьдчилан сэргийлэх дадлыг хэвшүүлэх зорилгоор “Хүрэн зүрх” үндэсний хөтөлбөрийг эхлүүлсэн. Уг хөтөлбөрийн хүрээнд “Зүрх мартахгүй” төсөлтэй хамтран олон нийтийн оролцоонд суурилсан тогтвортой үйл ажиллагааг хэрэгжүүлж байна."
   result:
-    en: "30₮ from each of 134,556 products sold raised 4,036,680₮ (May to September 2026). 32 content pieces, 16 creators, 4 unpaid influencer posts, 13.6K engagements, 391 new followers."
+    en: "30₮ from each of 134,556 products sold raised 4,036,680₮ (May to September 2026)."
     mn: "134,556 бүтээгдэхүүн тус бүрээс 30₮ хандивлан 4,036,680₮ цугларсан (2026 оны 5-9 сарын байдлаар). 32 зурган болон видео контент бэлтгэж, 16 контент бүтээгчтэй хамтарсан, 4 инфлүэнсер үнэ төлбөргүй пост хийсэн. Контентын харилцан үйлдэл 13.6K, фэйсбүүк хуудсанд 391 дагагч шинээр нэмэгдсэн."
 result_status: confirmed
 highlight:
   figure: "13M₮"
   label: { en: "donated in total, May to September 2026", mn: "нийт хандивлагдсан, 2026 оны 9 сарын байдлаар" }
+stats:      # source/stats.jpg
+  - { figure: "32", label: { en: "photo and video pieces", mn: "зурган болон видео контент" } }
+  - { figure: "16", label: { en: "content creators", mn: "контент бүтээгч" } }
+  - { figure: "4", label: { en: "influencers posting for free", mn: "инфлүэнсер үнэ төлбөргүй пост хийсэн" } }
+  - { figure: "13.6K", label: { en: "content engagements", mn: "контентын харилцан үйлдэл" } }
+  - { figure: "391", label: { en: "new Facebook followers", mn: "шинэ дагагч" } }
 films:
-  - { title: { en: "Brown Heart summary film", mn: "Дүгнэлт видео" }, url: "https://www.facebook.com/reel/1304051274793708" }
+  - { title: { en: "Velvet Heart summary film", mn: "Дүгнэлт видео" }, url: "https://www.facebook.com/reel/1304051274793708", still: assets/film-still.jpg }
   # The CEO brief's example link was https://www.facebook.com/reel/2397298267418369
-needed:
-  - "Insight: one line on what we understood about people"
-  - "Services: what BrandOn did on the campaign"
+needed: []
 cover: assets/film-still.jpg
 gallery:
   - assets/film-still.jpg

@@ -21,9 +21,8 @@ highlight:
   figure: "1M"
   label: { en: "people reached on Facebook, in a country of 3.5 million" }
 films:
-  - { title: { en: "Save the Pig case film" }, url: null }    # NEEDED: Facebook link (brief: [LINK NEEDED])
-needed:
-  - "Case film link, ideally unlisted YouTube or Vimeo"
+  - { title: { en: "Save the Pig case film" }, url: null, still: null }    # NEEDED: Facebook link (brief: [LINK NEEDED])
+needed: []
 cover: assets/city-cucumber.jpg
 gallery:
   - assets/emart.jpg

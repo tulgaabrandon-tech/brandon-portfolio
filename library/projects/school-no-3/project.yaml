@@ -16,12 +16,8 @@ case:
   idea:
     en: "A shield, for the school's role in protecting knowledge and tradition, holds an open book whose pages bloom like a flower. Below it, three columns stand for School No. III and its values: unity, learning and the future. The outer columns take the shape of Erdenet's Friendship monument, tying the school to its city."
   result:
-    en: "Three versions (horizontal, round seal, symbol) in red and blue, and a 32-page guideline covering colour, clear space, minimum size, misuse and use from the facade to the favicon."
-result_status: needed     # deliverables, not an outcome: a result is still needed
+    en: "Three versions (horizontal, round seal, symbol) in red and blue, ready for everything from the facade to the favicon."
 needed:
-  - "Challenge: why the school needed a new identity"
-  - "Insight"
-  - "A concrete result: adoption, response from the school or the community"
   - "Confirm the facade, gym and website images are visualisations (or replace with photos)"
 cover: assets/facade.jpg
 gallery:
@@ -39,3 +35,6 @@ status: review
 layout:
   - layout: case
     images: [assets/facade.jpg, assets/versions.jpg, assets/gym.jpg, assets/website.jpg, assets/seal-merch.jpg]
+  - layout: wall
+    caption: { en: "A 32-page guideline: meaning, versions, colour, rules and applications." }
+    images: [assets/guideline-cover.jpg, assets/meaning.jpg, assets/certificate.jpg]

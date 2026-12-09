@@ -90,6 +90,8 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=N
                 pages.append({"layout": "section", "no": f"{n_section:02d}",
                               "title": labels["selected_work"], "ground": "red"})
             pages.append({"layout": "@projects"})
+        elif s == "videos":
+            pages.append({"layout": "@videos", "title": labels["videos"]})
         elif s == "clients":
             if not clients:
                 warnings.append("clients skipped: library/clients.yaml is empty")
@@ -186,11 +188,22 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                    if pg["layout"] != "@projects"
                    and not (pg["layout"] == "section" and i + 1 < len(planned)
                             and planned[i + 1]["layout"] == "@projects")]
+    videos = []      # every film of the chosen projects, for the video page
     for page in planned:
+        if page["layout"] == "@videos":
+            per = 6
+            for k in range(0, max(1, len(videos)), per):
+                chunk = videos[k:k + per]
+                needed = [f"{v['title']}: {what}" for v in chunk for what, ok in
+                          (("screenshot", v["still"]), ("link", v["url"])) if not ok]
+                pages.append({"layout": "videos", "title": page["title"], "items": chunk,
+                              "name": page["title"], "needed_items": needed})
+            continue
         if page["layout"] != "@projects":
             pages.append(page)
             continue
-        for i, p in enumerate(chosen, 1):
+        n = 0
+        for p in chosen:
             derived = {}
             for entry in p.images():
                 rec = images.derive(p.file(entry["file"]).resolve(), edition["quality"], page_long,
@@ -200,8 +213,18 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                     if entry.get(k):
                         rec[k] = entry[k]
                 derived[entry["file"]] = rec
-            pages += plan.plan_project(p, derived, f"{i:02d}", lang, labels,
-                                       edition["projects"].get("max_pages_per_project") or 8, fmt)
+            for fl in p.data.get("films") or []:
+                f = compose.film(fl, text(fl.get("title"), lang))
+                still = None
+                if fl.get("still"):
+                    still = derived.get(fl["still"]) or images.derive(
+                        p.file(fl["still"]).resolve(), edition["quality"], page_long)
+                videos.append({**f, "client": p.data.get("client"), "still": still})
+            got = plan.plan_project(p, derived, f"{n + 1:02d}", lang, labels,
+                                    edition["projects"].get("max_pages_per_project") or 8, fmt)
+            if got:          # a project with only a film appears on the video page alone
+                n += 1
+                pages += got
 
     draft = bool(edition.get("draft"))
     if not tset.get("licensed", True):
@@ -231,6 +254,7 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
             "type": {**{k: tset[k] for k in ("family", "sharp", "hand")}, "fallback": tset.get("fallback"),
                      "hand_scale": tset.get("hand_scale", 1.0), "hand_spacing": tset.get("hand_spacing", 1.0)},
             "labels": {"needed": labels["needed"], "draft": labels["draft"], "watch": labels["watch"],
+                       "screenshot": labels["screenshot"], "link": labels["link"],
                        "services": labels["case"]["services"]},
             "format": fmt, "pages": pages}
     data_path = work / "data.json"
