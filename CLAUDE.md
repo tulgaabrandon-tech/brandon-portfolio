@@ -12,8 +12,8 @@ This is a publishing system maintained over years, not a one-off document.
 - **Approval:** only `status: approved` projects reach client-facing editions.
   You may move a project to `review`; only the user approves.
 - **Typefaces:** Geologica for everything (built from `assets/fonts/geologica/Geologica-VF.ttf`),
-  plus Architects Daughter (`assets/fonts/architects-daughter/`) as a handwritten accent
-  only: short notes, captions, "Watch the film", the one divider. Architects Daughter
+  plus Mrs Saint Delafield (`assets/fonts/mrs-saint-delafield/`) as a script accent
+  only: short notes, captions, "Watch the film", the one divider. Mrs Saint Delafield
   is Latin only: never set Mongolian in it (QA fails the build). No other font.
 - **Missing facts show, they don't vanish.** A `null` field renders as a red
   "Needed" note in `draft: true` editions and is listed on the closing "Open items"

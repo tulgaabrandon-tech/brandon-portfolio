@@ -123,7 +123,7 @@ is light where the title sits.
 
 Every build checks:
 
-- fonts: only Geologica and Architects Daughter, all embedded
+- fonts: only Geologica and Mrs Saint Delafield, all embedded
 - page count and exact page size (including bleed)
 - text overflow in every text frame
 - effective resolution of every placed image (from the original's pixels) and how
@@ -131,7 +131,7 @@ Every build checks:
 - empty pages, page numbers on every numbered page
 - text too close to the trim edge
 - "Needed" notes: warnings in a draft edition, errors in a final one
-- every character covered by the font it is set in (Architects Daughter is Latin only); which Mongolian letters (Өө Үү) appear
+- every character covered by the font it is set in (Mrs Saint Delafield is Latin only); which Mongolian letters (Өө Үү) appear
 
 Then look at `contact.png` and any page that seems off. A clean report does not
 mean the pages look right.

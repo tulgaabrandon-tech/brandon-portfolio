@@ -86,7 +86,7 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
                 warnings.append(f"p{r['page']}: {crop:.0%} of {name} cropped in '{r['id']}'")
 
     # text: Mongolian coverage, edge safety, folios
-    cmaps = {"Geologica": TTFont(VF).getBestCmap(), "ArchitectsDaughter": TTFont(ACCENT).getBestCmap()}
+    cmaps = {"Geologica": TTFont(VF).getBestCmap(), "MrsSaintDelafield": TTFont(ACCENT).getBestCmap()}
     missing_glyphs = {k: set() for k in cmaps}
     all_text = ""
     trim = pymupdf.Rect(fmt["bleed_mm"] * MM, fmt["bleed_mm"] * MM,
@@ -100,7 +100,7 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
         for block in page.get_text("dict")["blocks"]:
             for line in block.get("lines", []):
                 for span in line["spans"]:
-                    face = "ArchitectsDaughter" if "ArchitectsDaughter" in span["font"] else "Geologica"
+                    face = "MrsSaintDelafield" if "MrsSaintDelafield" in span["font"] else "Geologica"
                     missing_glyphs[face] |= {c for c in span["text"] if c.strip() and ord(c) not in cmaps[face]}
         for b in page.get_text("blocks", flags=pymupdf.TEXT_ACCURATE_BBOXES):
             r = pymupdf.Rect(b[:4])

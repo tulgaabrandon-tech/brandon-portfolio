@@ -2,7 +2,7 @@
 
 Permanent PDF portfolio production system for BrandOn Creative House, Ulaanbaatar.
 One project library, many editions (full credentials, short, branding, photography,
-client-specific), generated programmatically with Typst. Typefaces: Geologica, with Architects Daughter as a handwritten accent.
+client-specific), generated programmatically with Typst. Typefaces: Geologica, with Mrs Saint Delafield as a handwritten accent.
 Design direction: "Volume" (black grounds, full-bleed images, poster-scale type, BrandOn red).
 
 ```
@@ -15,4 +15,4 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - Brand notes from the brandbook: `brand/BRAND.md`
 - Design exploration and decisions: `docs/PROPOSAL.md`, `explorations/`
 
-Geologica and Architects Daughter are licensed under the SIL Open Font License 1.1 (`OFL.txt` beside each font).
+Geologica and Mrs Saint Delafield are licensed under the SIL Open Font License 1.1 (`OFL.txt` beside each font).

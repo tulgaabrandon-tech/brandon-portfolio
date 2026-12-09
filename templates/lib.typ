@@ -103,10 +103,11 @@
   }
 }
 
-// ---- Handwritten accent (Architects Daughter) -------------------------------------
+// ---- Script accent (Mrs Saint Delafield) -------------------------------------
 // For notes, captions and the one divider. Latin only: never set Mongolian in it.
 #let handf = T.type.family_hand
-#let hand(t, size: 14pt, fill: red) = text(font: handf, size: size, fill: fill)[#set par(leading: 0.45em); #lines(t)]
+// Script faces run small: 1.6x keeps the sizes in layouts comparable to the sans.
+#let hand(t, size: 14pt, fill: red) = text(font: handf, size: size * 1.6, fill: fill)[#set par(leading: 0.3em); #lines(t)]
 
 // ---- Draft markers ---------------------------------------------------------------
 // A missing fact. Visible in draft editions; QA fails a final edition that has any.
@@ -146,7 +147,7 @@
     image(f.qr, width: qr-size),
     {
       let c = if fill == ink { red } else { white }
-      box(hand(D.labels.watch, size: 13pt, fill: c))
+      box(hand(D.labels.watch, size: 16pt, fill: c))
       box(text(font: sans, size: 11pt, fill: c, " →"))
       v(1mm)
       text(font: sans, size: 7pt, weight: 600, fill: fill, f.title)
