@@ -29,19 +29,20 @@ divider_text: "Selected work"
 
 projects:
   status: [review, approved]
-  ids:                       # brief order: Pizza Hut first
+  ids:                       # campaigns and content first (Pizza Hut leads), then branding, one page each
     - pizza-hut-crafted-flatzz
-    - mobicom-30
     - mobicom-content
     - vidan
     - vidan-save-the-pig
     - vidan-velvet-heart
-    - hairan
-    - school-no-3
-    - milkman
     - apu-dairy
     - shargaljuut
     - better-mongolia
     - pinuta
+    # branding
+    - mobicom-30
+    - hairan
+    - milkman
+    - school-no-3
     - brand-identities
   max_pages_per_project: 3

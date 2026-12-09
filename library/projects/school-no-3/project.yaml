@@ -4,19 +4,18 @@
 # commissioned by Orkhon Province General Education School No. III."
 # The facade, gym and website images are application examples from the
 # guidelines (p26, p27, p30), shown as visualisations, not as built.
-name: { en: "Logo and brand guidelines", mn: "Лого, логоны гарын авлага" }
-client: "School No. III, Erdenet"
-context: { en: "Orkhon Province General Education School No. III, a public school in Erdenet.", mn: "Орхон аймгийн Ерөнхий боловсролын III сургууль." }
-category: identity
-services: [Logo, Brand guidelines]
+name: { en: "School No. III", mn: "III сургууль" }
+client: "Orkhon Province General Education School No. III"
+context: { en: "Public school in Erdenet, Mongolia.", mn: "Орхон аймгийн Ерөнхий боловсролын III сургууль." }
+category: branding
+services: [Branding, Logo, Brand guidelines]
 year: 2026
 case:
   challenge: null
   insight: null
   idea:
-    en: "A shield, for the school's role in protecting knowledge and tradition, holds an open book whose pages bloom like a flower. Below it, three columns stand for School No. III and its values: unity, learning and the future. The outer columns take the shape of Erdenet's Friendship monument, tying the school to its city."
-  result:
-    en: "Three versions (horizontal, round seal, symbol) in red and blue, ready for everything from the facade to the favicon."
+    en: "A shield, for the school's role in protecting knowledge and tradition, holds an open book whose pages bloom like a flower. Below it, three columns stand for School No. III and its values: unity, learning and the future. The outer columns take the shape of Erdenet's Friendship monument, tying the school to its city. Three versions, horizontal, round seal and symbol, in red and blue cover everything from the facade to the favicon."
+  result: null
 needed:
   - "Confirm the facade, gym and website images are visualisations (or replace with photos)"
 cover: assets/facade.jpg
@@ -35,6 +34,3 @@ status: review
 layout:
   - layout: case
     images: [assets/facade.jpg, assets/versions.jpg, assets/gym.jpg, assets/website.jpg, assets/seal-merch.jpg]
-  - layout: wall
-    caption: { en: "A 32-page guideline: meaning, versions, colour, rules and applications." }
-    images: [assets/guideline-cover.jpg, assets/meaning.jpg, assets/certificate.jpg]
