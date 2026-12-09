@@ -29,7 +29,9 @@ type:
       family: "Gramatika Trial"
       sharp: "Gramatika Trial"
       hand: "Angers Script"
-      hand_scale: 1.0     # tune once the files are in
+      hand_scale: 0.9
+      hand_spacing: 3.2   # Angers' space is very narrow: word spacing x3.2
+      fallback: "Geologica"   # trial and script files are basic Latin: missing characters (₮ é → Ө) come from Geologica
       licensed: false
       note: "Gramatika Trial and Angers Script (personal-use) files: internal preview only. Buy Gramatika (Lettersoup) and the Angers Script commercial licence (Khurasan) before sending."
       folders: [gramatika, angers-script]

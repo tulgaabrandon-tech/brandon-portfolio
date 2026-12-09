@@ -25,20 +25,29 @@ EDGE_SAFE_MM = 5
 MONGOLIAN = set("ӨөҮү")
 
 
+def psn(name: str) -> str:
+    """PostScript names differ in spaces and hyphens between the font file and the PDF."""
+    return "".join(ch for ch in (name or "") if ch not in " -")
+
+
 def fonts_report(pdf: Path, errors: list, allowed: dict):
-    out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout.splitlines()[2:]
+    """Every font in the PDF must be embedded and belong to the edition's type set."""
     names = set()
-    for line in out:
-        parts = line.split()
-        if not parts:
-            continue
-        name = parts[0].split("+")[-1]
-        names.add(name)
-        emb = parts[-5] if len(parts) >= 5 else "?"
-        if name not in allowed:
-            errors.append(f"font not allowed: {name}")
-        if emb != "yes":
-            errors.append(f"font not embedded: {name}")
+    doc = pymupdf.open(pdf)
+    seen = set()
+    for page in doc:
+        for xref, ext, _type, base, *_ in page.get_fonts(full=True):
+            if xref in seen:
+                continue
+            seen.add(xref)
+            name = base.split("+")[-1]
+            for suffix in ("-Identity-H", "-Identity-V"):
+                name = name.removesuffix(suffix)
+            names.add(name)
+            if psn(name) not in allowed:
+                errors.append(f"font not allowed: {name}")
+            if ext in ("n/a", ""):
+                errors.append(f"font not embedded: {name}")
     return sorted(names)
 
 
@@ -59,7 +68,7 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
 
     inst = fontlib.installed()
     tset = data["type"]
-    allowed = {ps: cmap for fam in {tset["family"], tset["sharp"], tset["hand"]}
+    allowed = {psn(ps): cmap for fam in {tset["family"], tset["sharp"], tset["hand"], tset.get("fallback")}
                for ps, cmap in inst.get(fam, {}).items()}
     font_names = fonts_report(pdf, errors, allowed)
 
@@ -104,7 +113,7 @@ def check(pdf: Path, data: dict, work: Path, compile_args: dict, notes: list) ->
             for line in block.get("lines", []):
                 for span in line["spans"]:
                     face = span["font"].split("+")[-1]
-                    cmap = allowed.get(face)
+                    cmap = allowed.get(psn(face))
                     if cmap is not None:
                         missing_glyphs.setdefault(face, set()).update(
                             c for c in span["text"] if c.strip() and ord(c) not in cmap)

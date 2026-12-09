@@ -407,7 +407,7 @@
   col(9, p.tz_label, {
     num(size: 34pt, weight: 900, "UTC+8")
     v(1mm)
-    hand("one hour behind Tokyo", size: 19pt)
+    hand("one hour behind Tokyo", size: 13pt)
     v(3mm)
     if p.time_zone != none { body(size: 9pt, p.time_zone) }
   })

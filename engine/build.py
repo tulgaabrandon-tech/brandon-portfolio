@@ -167,7 +167,8 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     set_name = edition.get("type") or tokens["default"]
     tset = dict(tokens["sets"][set_name])
     inst = fonts.installed()
-    absent = [f for f in {tset["family"], tset["sharp"], tset["hand"]} if f not in inst]
+    absent = [f for f in {tset["family"], tset["sharp"], tset["hand"], tset.get("fallback") or tset["family"]}
+              if f not in inst]
     if absent:
         raise SystemExit(f"type set '{set_name}': no font files for {', '.join(sorted(absent))}.\n"
                          f"  Put the .otf/.ttf files in assets/fonts/<folder>/ "
@@ -225,8 +226,8 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
     work.mkdir(parents=True, exist_ok=True)
     data = {"title": f"BrandOn Creative House: {edition.get('title', 'Portfolio')}",
             "lang": lang, "numbering": edition["numbering"], "draft": draft,
-            "type": {**{k: tset[k] for k in ("family", "sharp", "hand")},
-                     "hand_scale": tset.get("hand_scale", 1.0)},
+            "type": {**{k: tset[k] for k in ("family", "sharp", "hand")}, "fallback": tset.get("fallback"),
+                     "hand_scale": tset.get("hand_scale", 1.0), "hand_spacing": tset.get("hand_spacing", 1.0)},
             "labels": {"needed": labels["needed"], "draft": labels["draft"], "watch": labels["watch"],
                        "services": labels["case"]["services"]},
             "format": fmt, "pages": pages}

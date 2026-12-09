@@ -40,8 +40,10 @@
 }
 
 // ---- Type ---------------------------------------------------------------------
-#let sans = D.type.family
-#let sharp = D.type.sharp
+// A fallback family fills characters a face lacks (trial fonts are basic Latin).
+#let with-fallback(f) = { let fb = D.type.at("fallback", default: none); if fb == none or fb == f { f } else { (f, fb) } }
+#let sans = with-fallback(D.type.family)
+#let sharp = with-fallback(D.type.sharp)
 // "\n" in a text field is a deliberate line break.
 #let lines(t) = if type(t) == str { t.split("\n").join(linebreak()) } else { t }
 #let display(t, size: 60pt, fill: ink, weight: 900, leading: 0.24em) = text(
@@ -105,9 +107,10 @@
 
 // ---- Script accent (Mrs Saint Delafield) -------------------------------------
 // For notes, captions and the one divider. Latin only: never set Mongolian in it.
-#let handf = D.type.hand
+#let handf = with-fallback(D.type.hand)
 // hand_scale (per type set) keeps script sizes comparable between script faces.
-#let hand(t, size: 14pt, fill: red) = text(font: handf, size: size * D.type.at("hand_scale", default: 1.0), fill: fill)[#set par(leading: 0.3em); #lines(t)]
+#let hand(t, size: 14pt, fill: red) = text(font: handf, size: size * D.type.at("hand_scale", default: 1.0),
+  spacing: D.type.at("hand_spacing", default: 1.0) * 100%, fill: fill)[#set par(leading: 0.3em); #lines(t)]
 
 // ---- Draft markers ---------------------------------------------------------------
 // A missing fact. Visible in draft editions; QA fails a final edition that has any.
