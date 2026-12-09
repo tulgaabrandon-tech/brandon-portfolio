@@ -44,5 +44,9 @@ def mono(path: Path, mode: str = "ink") -> dict:
             res.save(out, optimize=True)
         with Image.open(out) as o:
             w, h = o.size
-    return {"src": "/" + out.relative_to(ROOT).as_posix(), "w": w, "h": h,
+            # ink density: share of the logo's bounding box that is ink. A solid block
+            # logo reads much heavier than a thin wordmark of the same size.
+            a = o.split()[3].resize((max(1, w // 8), max(1, h // 8)))
+            density = sum(a.getdata()) / (255 * a.width * a.height)
+    return {"src": "/" + out.relative_to(ROOT).as_posix(), "w": w, "h": h, "density": round(density, 3),
             "small": src_w < SMALL_PX, "orig": path.relative_to(ROOT).as_posix()}

@@ -41,15 +41,17 @@ before print production.
   the brandbook PDF it is **live text in Gramatika Trial**, not outlined artwork.
 - **Lockup:** mark left, logotype right, vertically centred, gap about 0.3 of
   the mark's height (page 6).
-- **Colour use seen:** red mark on white, white mark on red, red mark on black,
-  black or red logotype on white, white logotype on black or red.
+- **Colour rule (confirmed by the agency, December 2026):** only three
+  combinations. On white: red mark + black (lockup grey) logotype. On black:
+  red mark + white logotype. On red: white mark + white logotype. Never a
+  black or red logotype with a mark of the same colour, never red on red.
 - **Not specified:** clear space, minimum size, misuse examples. Until they are,
   the portfolio uses clear space = the height of the mark's top arc on all
   sides, and a minimum mark size of 8 mm.
 
 Extracted artwork in `brand/logo/` (made by `engine/extract_logo.py`): `mark`,
 `logotype` and `lockup`, each as `-original`, `-white`, `-black` and `-red`
-SVG. These are interim. Replace them with the designer's master files when available.
+SVG, plus `lockup-redwhite` (red mark, white logotype) for black grounds. These are interim. Replace them with the designer's master files when available.
 
 ## Typography
 

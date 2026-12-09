@@ -47,7 +47,7 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=N
                 continue
             if lang != "en" and not (agency["intro"]["body"] or {}).get(lang):
                 warnings.append(f"intro: no {lang} text, English used")
-            pages.append({"layout": "intro", "headline": agency.get("name"), "body": paras,
+            pages.append({"layout": "intro", "headline": text(agency.get("intro", {}).get("headline"), lang) or agency.get("name"), "body": paras,
                           "label": labels["about"], "items_label": labels["capabilities"],
                           "items": [text(c, lang) for c in agency.get("capabilities") or []]})
         elif s == "awards":

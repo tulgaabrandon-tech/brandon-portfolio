@@ -18,7 +18,7 @@ sections:
   - intro
   - awards
   - showreel
-  - divider                  # the one handwritten divider (brief item 16)
+  - divider                  # section divider (set in the sans; script is only for the slogan word)
   - selected-work
   - clients
   - how-we-work
@@ -36,6 +36,7 @@ projects:
     - vidan-save-the-pig
     - vidan-brown-heart
     - hairan
+    - school-no-3
     - milkman
     - apu-dairy
     - shargaljuut

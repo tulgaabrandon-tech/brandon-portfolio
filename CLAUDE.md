@@ -21,6 +21,9 @@ This is a publishing system maintained over years, not a one-off document.
 - **The script face is used once: the accent word of the slogan** (`slogan_accent`,
   "Creativity"), on the cover and the contact page. Every other title, caption and
   call to action is set in the sans. Do not add new script uses.
+- **BrandOn logo colours: three combinations only.** Red mark + black logotype on
+  white, red mark + white logotype on black (`lockup-redwhite`), all white on red.
+- **The agency name is set on one line or three** ("BrandOn / Creative / House"), never two.
 - **Missing facts show, they don't vanish.** A `null` field renders as a red
   "Needed" note in `draft: true` editions and is listed on the closing "Open items"
   pages. A final edition (`draft: false`) refuses to build while any remain.

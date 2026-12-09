@@ -21,6 +21,9 @@ clients:
   # Also international, not named in the brief: confirm placement
   - { name: Netatmo, logo: netatmo.png, international: true }
   - { name: Wall Street English, logo: wall-street-english.png, international: true }
+  - { name: Dana Milk, logo: dana-milk.png, international: true }     # international (agency, Dec 2026)
+  - { name: Owolovo, logo: owolovo.png, international: true }
+  - { name: Black Energy, logo: black-energy.png, international: true }
   # Mongolian brands, in the current portfolio's order
   - { name: Mobicom, logo: mobicom.png }
   - { name: Unitel, logo: unitel.png }
@@ -40,12 +43,9 @@ clients:
   - { name: iTrip, logo: itrip.png }
   - { name: iHotel.mn, logo: ihotel.png }
   - { name: Jack's Coffee, logo: jacks-coffee.png }
-  - { name: Dana Milk, logo: dana-milk.png }
   - { name: VIDAN Foods, logo: vidan-foods.png }
   - { name: Women Care Clinic, logo: women-care-clinic.png }
-  - { name: Owolovo, logo: owolovo.png }
-  - { name: "Name to confirm (p3, logo 27)", logo: logo-27.png }
-  - { name: Black Energy, logo: black-energy.png }
+  - { name: Nogoo Tav, logo: logo-27.png, mode: luma }   # Нөгөө тав: orange on purple shadow, greyscale keeps the two tones
   - { name: Bichil Globus, logo: bichil-globus.png }
   - { name: Nano Impex, logo: nano-impex.png }
   - { name: nitoPay, logo: nitopay.png }

@@ -385,7 +385,7 @@
 // ---- The one handwritten divider -----------------------------------------------------------
 #let divider(p) = {
   ground("black")
-  at(M, M, logo("lockup", variant: "white", height: 14mm))
+  at(M, M, logo("lockup", variant: "redwhite", height: 14mm))
   // Script is reserved for the slogan word: section titles stay in the sans display cut.
   at(M, H - M - 40mm, block(width: W - 2 * M, display(p.text, size: 72pt, fill: white)))
   at(M, H - M - 52mm, line(length: span(1), stroke: 2pt + red))
@@ -442,10 +442,14 @@
       let x = M + calc.rem(i, ncol) * cw
       let yy = y + calc.floor(i / ncol) * ch
       let cell = if "logo" in c {
+        // Optical sizing: equal visual weight, not equal box. Weight ~ area x ink
+        // density, damped (perception is sublinear), so heavy solid logos shrink
+        // and thin wordmarks grow. Very wide or tall logos are capped by the cell.
         let r = c.logo.w / c.logo.h
-        let area = 130.0
-        let lw = calc.min(calc.sqrt(area * r), cw / 1mm * 0.72)
-        let lh = calc.min(lw / r, ch / 1mm * 0.62)
+        let d = calc.max(c.logo.at("density", default: 0.35), 0.08)
+        let area = 120.0 * calc.pow(0.35 / d, 0.55)
+        let lh = calc.sqrt(area / r)
+        let lh = calc.min(lh, ch / 1mm * 0.66, cw / 1mm * 0.8 / r)
         let lw = lh * r
         image(c.logo.src, width: lw * 1mm, height: lh * 1mm)
       } else {

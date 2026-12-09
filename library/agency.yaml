@@ -20,7 +20,7 @@ slogan_display:          # "\n" marks a line break on large layouts (cover)
 
 intro:
   headline:
-    en: "BrandOn Creative House"
+    en: "BrandOn\nCreative\nHouse"   # one line or three, never two (agency rule)
     mn: null
   body:                  # translated from the current portfolio, p2
     en:
