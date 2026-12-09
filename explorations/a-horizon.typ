@@ -21,10 +21,10 @@
 #let meta(k, val) = { label(k); linebreak(); text(size: 8pt, weight: 400)[#val]; v(2.2mm) }
 
 // 1 Cover --------------------------------------------------------------
-#at(M, M, rect(width: span(2), height: 10mm, stroke: (paint: rule, dash: "dashed", thickness: 0.6pt),
-  align(center + horizon, text(size: 6pt, fill: mid)[Logo, from brandbook])))
-#at(M, HZ - 48mm, block(width: span(10), height: 46mm, align(bottom,
-  text(size: 64pt, weight: 200, tracking: -0.02em, )[#set par(leading: 0.28em); BrandOn \ Creative House])))
+#at(M, M, logo("lockup", height: 9mm))
+#at(cx(8) + 4mm, HZ - 80mm, logo("mark", height: 80mm))
+#at(M, HZ - 48mm, block(width: span(8), height: 46mm, align(bottom,
+  text(size: 56pt, weight: 200, tracking: -0.02em, )[#set par(leading: 0.28em); BrandOn \ Creative House])))
 #hzline()
 #at(M, HZ + 3mm, block(width: span(3))[#label[Edition] \ Portfolio, full credentials])
 #at(cx(4), HZ + 3mm, block(width: span(3))[#label[Студи] \ Улаанбаатар, Монгол Улс])
@@ -34,7 +34,7 @@
 
 // 2 Project opener -------------------------------------------------------
 #at(cx(4), M, ph("land-a", span(8), HZ - M))
-#at(M, M, text(font: sharp, size: 9pt, weight: 500)[03])
+#at(M, M, text(font: sharp, size: 9pt, weight: 500, fill: red)[03])
 #at(M, M + 6mm, block(width: span(3), text(size: 8pt, fill: mid)[Brand identity]))
 #hzline(folio: "24", section: none)
 #at(M, HZ + 8mm, block(width: span(7), text(size: 38pt, weight: 300, tracking: -0.015em)[

@@ -37,8 +37,7 @@
 
 // 1 Cover: the index ------------------------------------------------------
 #head(folio: "Edition 2026.1")
-#at(M, TOP, rect(width: span(2), height: 10mm, stroke: (paint: rule, dash: "dashed", thickness: 0.6pt),
-  align(center + horizon, text(size: 6pt, fill: mid)[Logo, from brandbook])))
+#at(M, TOP, logo("lockup", height: 9mm))
 #at(M, H - M - 52mm, block(width: span(5), height: 52mm, align(bottom, stack(spacing: 3mm,
   text(size: 13pt, weight: 500)[Selected work],
   num(size: 92pt, weight: 800)[#set par(leading: 0em); Index],
@@ -58,7 +57,7 @@
 
 // 2 Project opener ------------------------------------------------------------
 #head(no: "004", title: "Project title", cat: "Branding", folio: "24")
-#at(M, TOP + 2mm, num(size: 120pt, weight: 200)[004])
+#at(M, TOP + 2mm, text(fill: red, num(size: 120pt, weight: 200)[004]))
 #at(M, 92mm, block(width: span(5), {
   text(size: 22pt, weight: 500, tracking: -0.01em)[#set par(leading: 0.35em); Project title, \ up to two lines]
   v(6mm)

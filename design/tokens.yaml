@@ -1,0 +1,29 @@
+# Design tokens: the one place to restyle the portfolio.
+# Colours come from brand/BRAND.md. Change them here, never inside templates.
+
+colour:
+  red: "#DA1F34"        # BrandOn red, brandbook
+  ink: "#111111"        # text and black grounds
+  grey: "#414042"       # lockup grey, brandbook; secondary text on white
+  mid: "#6E6C68"        # labels and captions (4.9:1 on white)
+  rule: "#CFCCC6"       # hairlines
+  white: "#FFFFFF"
+  paper: "#FFFFFF"      # page ground; brandbook surfaces are pure white
+
+type:
+  family: "Geologica"
+  family_sharp: "Geologica Sharp"   # numerals, folios, data
+  weights: { light: 200, text: 300, regular: 400, medium: 500, bold: 700, black: 900 }
+
+format:
+  default: landscape-3x2
+  landscape-3x2: { width_mm: 300, height_mm: 200, margin_mm: 12, columns: 12, gutter_mm: 4, bleed_mm: 3 }
+  screen-16x9:   { width_mm: 320, height_mm: 180, margin_mm: 12, columns: 12, gutter_mm: 4, bleed_mm: 0 }
+  a4-landscape:  { width_mm: 297, height_mm: 210, margin_mm: 12, columns: 12, gutter_mm: 4, bleed_mm: 3 }
+
+grid:
+  golden_line: 0.618    # horizon at 1 - 1/phi of page height, from the brandbook's golden ratio
+
+logo:
+  clear_space: arc      # height of the mark's top arc on all sides (interim, brandbook silent)
+  min_mark_mm: 8

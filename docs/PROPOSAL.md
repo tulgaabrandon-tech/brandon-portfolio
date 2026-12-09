@@ -8,15 +8,24 @@ samples and the font build is implemented yet.
 | Item | Finding |
 | --- | --- |
 | Repository | New and empty, kept apart from BrandOn Studio. Lives at `brandon-portfolio/`. |
-| Brandbook | **Not provided yet.** Colours, logo files, graphic elements and image rules are open. The samples use neutral ink and paper only, and a labelled logo slot. |
+| Brandbook | Received: 17 pages, analysed in `brand/BRAND.md`. Red `#DA1F34`, black, white. Ring mark built on the golden ratio, logotype, lockup with grey `#414042`. Slogan "Creativity thrives only in freedom." Type signature: Black against ExtraLight. Logo artwork extracted as vectors into `brand/logo/`. |
 | Typeface | Geologica v1.010, SIL Open Font License 1.1 (free to embed and redistribute). Variable master with four axes: weight 100 to 900, Sharpness 0 to 100, Cursive 0 to 1, Slant 0 to -12. Full Mongolian Cyrillic including Өө Үү, plus ₮, №, « ». Embedding allowed (fsType 0). |
-| Project material | None yet. The samples use abstract placeholder images marked "PLACEHOLDER IMAGE" and placeholder text. No clients, projects or facts are invented. |
+| Project material | None yet. The samples use abstract placeholder images marked "PLACEHOLDER IMAGE" and placeholder project text. The only real copy is the brandbook's own: slogan and About text. No clients, projects or facts are invented. |
 | Design references | The seven studio sites could not be reached from this cloud session: its network allowlist blocks them. The directions draw on what I already know of that work (Collins' confident type, Koto's systematic identity presentation, JKR's case-study rhythm, Studio Freight's and Locomotive's type-led layouts, Instrument's and Unseen's image scale), not on a fresh study. If you want a proper study, allow those hosts or send screenshots or PDFs. |
 | Tooling | Python 3.13, Typst 0.15 (installed through pip, no system install), PyMuPDF, Pillow, fontTools, poppler (`pdffonts`, `pdftoppm`, `pdfimages`). |
 
-## 2. Three editorial directions
+### Brandbook gaps to close
 
-All three use the same page (300 × 200 mm), the same 12-column grid and Geologica
+1. The logotype in the brandbook is live text in **Gramatika Trial**, not
+   outlined artwork, and trial fonts are usually licensed for testing only. I
+   converted it to outlines from the PDF for interim use. Please get the
+   designer's master logo files (AI, PDF or SVG) and confirm the Gramatika licence.
+2. No CMYK or Pantone values for the red. Needed for print.
+3. No clear space, minimum size or misuse rules. Interim values are in `design/tokens.yaml`.
+
+## 2. Editorial directions
+
+All of them use the same page (300 × 200 mm), the same 12-column grid and Geologica
 only. They differ in their design language. Sample PDFs are in
 `build/explorations/`, sources in `explorations/`.
 
@@ -54,7 +63,21 @@ colour becomes the single colour field.
 - Risks: depends on strong, high-resolution imagery for every project. Gets
   repetitive over 40 pages. Small logo projects look thin. Dates faster.
 
-### Recommendation: A, with B's information layer and C's moments
+### D. Recommended (sample: `d-recommended.pdf`)
+
+Seeing the brandbook changed one thing. Horizon's light weights are elegant, but
+BrandOn's own typographic signature is **Black against ExtraLight**, and its
+colour is a bold full-field red. D keeps Horizon's structure and takes the
+brand's voice:
+
+- The horizon sits at the golden section, the same proportion the brandbook uses
+  to construct the mark. On the cover, the mark rises on the horizon.
+- Titles and statements in Geologica Black, summaries and body in ExtraLight.
+- Full red pages for the introduction and section openers, carrying the slogan.
+- Numbered works, Sharp numerals and hairline data tables from Index.
+- Full-bleed image pages as deliberate breaks, from Volume.
+
+### Recommendation: D
 
 Use **Horizon** as the base language. Borrow from **Index** the data discipline:
 numbered works, hairline metadata tables, Sharp numerals for numbers and folios.

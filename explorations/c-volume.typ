@@ -11,11 +11,12 @@
 #let small(t, fill: white) = text(size: 6.5pt, weight: 600, tracking: 0.02em, fill: fill)[#t]
 
 // 1 Cover -------------------------------------------------------------------
-#at(M, M, rect(width: span(2), height: 10mm, stroke: (paint: white.transparentize(50%), dash: "dashed", thickness: 0.6pt),
-  align(center + horizon, text(size: 6pt, fill: white.transparentize(30%))[Logo, from brandbook])))
-#at(cx(8), M, block(width: span(2), small[Portfolio \ Edition 2026]))
-#at(cx(10), M, block(width: span(2), small[Creative House \ Улаанбаатар]))
-#place(bottom + left, dx: -3mm, dy: -18mm, text(size: 206pt, weight: 900, tracking: -0.05em)[BrandOn])
+#at(0mm, 0mm, rect(width: W, height: H, fill: red))
+#at(cx(5), -28mm, logo("mark", variant: "white", height: 250mm))
+#at(M, M, logo("logotype", variant: "white", height: 7mm))
+#at(M, H - M - 74mm, block(width: span(6), height: 74mm, align(bottom,
+  text(size: 50pt, weight: 900, tracking: -0.03em)[#set par(leading: 0.24em); Creativity \ thrives \ only in \ freedom.])))
+#at(M, M + 12mm, block(width: span(3), small[Portfolio, edition 2026 \ Улаанбаатар]))
 #pagebreak()
 
 // 2 Project opener: full bleed ------------------------------------------------

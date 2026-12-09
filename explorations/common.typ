@@ -1,6 +1,6 @@
 // Shared kit for the Phase 2 art-direction samples.
 // Page: 300 x 200 mm (3:2). 12 columns, 12 mm margins, 4 mm gutters.
-// Colours here are neutral on purpose: brand colours come from the brandbook.
+// Colours mirror design/tokens.yaml (from the brandbook, see brand/BRAND.md).
 
 #let W = 300mm
 #let H = 200mm
@@ -13,10 +13,12 @@
 #let span(n) = n * COLW + (n - 1) * G
 
 #let ink = rgb("#111111")
-#let paper = rgb("#F5F3EF")
+#let paper = rgb("#FFFFFF")
+#let red = rgb("#DA1F34")
+#let grey = rgb("#414042")
 #let white = rgb("#FFFFFF")
 #let mid = rgb("#6E6C68")
-#let rule = rgb("#C9C6C0")
+#let rule = rgb("#CFCCC6")
 
 #let sans = "Geologica"
 #let sharp = "Geologica Sharp"
@@ -38,3 +40,8 @@
 
 #let sample-note(t, fill: mid) = at(M, H - 7mm,
   text(font: sans, size: 5.5pt, fill: fill, tracking: 0.03em)[#t])
+
+// Official artwork extracted from the brandbook. kind: mark | logotype | lockup
+// variant: original | white | black | red
+#let logo(kind, variant: "original", height: 8mm) = image(
+  "../brand/logo/" + kind + "-" + variant + ".svg", height: height)

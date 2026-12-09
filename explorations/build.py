@@ -14,11 +14,11 @@ OUT = ROOT / "build/explorations"
 def main(names):
     fonts.build()
     OUT.mkdir(parents=True, exist_ok=True)
-    for src in sorted(HERE.glob("[abc]-*.typ")):
+    for src in sorted(HERE.glob("[a-z]-*.typ")):
         if names and not any(n in src.stem for n in names):
             continue
         pdf = OUT / f"{src.stem}.pdf"
-        typst.compile(str(src), output=str(pdf), root=str(HERE),
+        typst.compile(str(src), output=str(pdf), root=str(ROOT),
                       font_paths=[str(ROOT / "build/fonts")], ignore_system_fonts=True)
         for old in OUT.glob(f"{src.stem}-*.png"):
             old.unlink()
