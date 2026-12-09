@@ -67,19 +67,21 @@ def _rows(ratios, w, h, gap, x0, y0):
             scale_w, crop = 1.0, abs(1 - f) / max(f, 1)
             heights = [hh * f for hh in heights]
             cover = 1.0
-        elif f < 1:                                         # too tall: shrink, centre
+        elif f < 1:                                         # too tall: shrink, keep top-left
             scale_w, crop = f, 0.0
             heights = [hh * f for hh in heights]
             cover = f
         else:                                               # too short: leave space
             scale_w, crop = 1.0, 0.0
             cover = 1 / f
-        tiles, y = [], y0 + (h - (sum(heights) + (len(rows) - 1) * gap)) / 2
+        # anchored top-left: images start at the title line and the text gutter,
+        # so any spare room falls to the outer edges, never between text and images
+        tiles, y = [], y0
         for r, hh in zip(rows, heights):
             rw = w * scale_w
             nat = [ratios[i] * hh for i in r]
             k = (rw - (len(r) - 1) * gap) / sum(nat)
-            x = x0 + (w - rw) / 2
+            x = x0
             for i, nw in zip(r, nat):
                 tiles.append((i, x, y, nw * k, hh))
                 x += nw * k + gap

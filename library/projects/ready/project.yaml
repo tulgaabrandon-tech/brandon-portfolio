@@ -1,0 +1,23 @@
+# Source: reference/portfolio-2611.pdf (images only). Was one quarter of the
+# brand-identities grid page; one page of its own since Dec 2026 (agency).
+# Context line from the note on the old grid page: confirm.
+name: { en: "Ready" }
+client: "Ready"
+context: { en: "Ready-to-cook meat." }
+category: branding
+services: [Branding]
+year: null
+needed:
+  - "Confirm the context line"
+cover: assets/beef-tray.jpg
+gallery:
+  - assets/bacon-tray.jpg
+  - assets/apron.jpg
+  - assets/uniform.jpg
+  - assets/mug.jpg
+source_pdf: reference/portfolio-2611.pdf
+priority: 57
+status: review
+layout:
+  - layout: case
+    images: [assets/beef-tray.jpg, assets/bacon-tray.jpg, assets/apron.jpg, assets/uniform.jpg, assets/mug.jpg]

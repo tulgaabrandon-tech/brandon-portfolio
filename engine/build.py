@@ -189,23 +189,27 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                    if pg["layout"] != "@projects"
                    and not (pg["layout"] == "section" and i + 1 < len(planned)
                             and planned[i + 1]["layout"] == "@projects")]
+    def video_pages(videos, title):
+        out = []
+        for k in range(0, max(1, len(videos)), 6):
+            chunk = videos[k:k + 6]
+            needed = [f"{v['title']}: {what}" for v in chunk for what, ok in
+                      (("screenshot", v["still"]), ("link", v["url"])) if not ok]
+            out.append({"layout": "videos", "title": title, "items": chunk,
+                        "name": title, "needed_items": needed})
+        return out
+
     videos = []      # every film of the chosen projects, for the video page
     for page in planned:
         if page["layout"] == "@videos":
-            per = 6
-            for k in range(0, max(1, len(videos)), per):
-                chunk = videos[k:k + per]
-                needed = [f"{v['title']}: {what}" for v in chunk for what, ok in
-                          (("screenshot", v["still"]), ("link", v["url"])) if not ok]
-                pages.append({"layout": "videos", "title": page["title"], "items": chunk,
-                              "name": page["title"], "needed_items": needed})
+            pages += video_pages(videos, page["title"])
             continue
         if page["layout"] != "@projects":
             pages.append(page)
             continue
-        n = 0
-        group_of = {i: grp for grp in edition["projects"].get("groups") or [] for i in grp["ids"]}
-        opened = set()
+        groups = edition["projects"].get("groups") or [{"title": None, "ids": [p.id for p in chosen]}]
+        group_of = {i: k for k, grp in enumerate(groups) for i in grp["ids"]}
+        planned_by = {k: [] for k in range(len(groups))}     # (project, pages) per group
         for p in chosen:
             derived = {}
             for entry in p.images():
@@ -223,18 +227,32 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
                     still = derived.get(fl["still"]) or images.derive(
                         p.file(fl["still"]).resolve(), edition["quality"], page_long)
                 videos.append({**f, "client": p.data.get("client"), "still": still})
-            got = plan.plan_project(p, derived, f"{n + 1:02d}", lang, labels,
-                                    edition["projects"].get("max_pages_per_project") or 8, fmt)
-            if got:          # a project with only a film appears on the video page alone
-                grp = group_of.get(p.id)
-                if grp and grp["title"] not in opened:   # title page for each type of work
-                    opened.add(grp["title"])
-                    names = [text(q.data.get("name"), lang) for q in chosen
-                             if group_of.get(q.id) is grp and q.data.get("layout") != []]
-                    pages.append({"layout": "divider", "text": grp["title"],
-                                  "no": f"{len(opened):02d}", "names": names})
-                n += 1
+            planned_by[group_of[p.id]].append((p, derived))
+        n = 0
+        no = 0
+        for k, grp in enumerate(groups):
+            if grp.get("films"):           # the films part: title page, then the video pages
+                if videos:
+                    no += 1
+                    pages.append({"layout": "divider", "text": grp["title"], "no": f"{no:02d}",
+                                  "names": [v["title"] for v in videos]})
+                    pages += video_pages(videos, grp["title"])
+                continue
+            got_all = []
+            for p, derived in planned_by[k]:
+                got = plan.plan_project(p, derived, f"{n + len(got_all) + 1:02d}", lang, labels,
+                                        edition["projects"].get("max_pages_per_project") or 8, fmt)
+                if got:      # a project with only a film appears on the video page alone
+                    got_all.append((p, got))
+            if not got_all:
+                continue
+            if grp.get("title"):          # title page for each type of work, listing its projects
+                no += 1
+                pages.append({"layout": "divider", "text": grp["title"], "no": f"{no:02d}",
+                              "names": [text(p.data.get("name"), lang) for p, _ in got_all]})
+            for p, got in got_all:
                 pages += got
+            n += len(got_all)
 
     draft = bool(edition.get("draft"))
     if not tset.get("licensed", True):

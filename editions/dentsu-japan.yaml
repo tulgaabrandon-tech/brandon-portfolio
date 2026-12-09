@@ -19,7 +19,6 @@ sections:
   - awards
   - showreel
   - selected-work
-  - videos                   # every film: screenshot, QR, link (right after the branding page)
   - clients
   - how-we-work
   - contact
@@ -30,19 +29,27 @@ projects:
     - title: Campaigns
       ids:                   # Pizza Hut leads (CEO brief)
         - pizza-hut-crafted-flatzz
-        - mobicom-content
         - vidan
         - vidan-save-the-pig
         - vidan-velvet-heart
-        - apu-dairy
-        - shargaljuut          # film only: shown on the Films page
         - better-mongolia
-    - title: Branding
+    - title: Brand identity
       ids:                   # one page each
         - mobicom-30
         - hairan
         - milkman
         - pinuta
         - school-no-3
-        - brand-identities
+        - durvun-ulzii
+        - ready
+        - caci
+        - efs
+    - title: Social media content
+      ids:
+        - mobicom-content
+        - apu-dairy
+    - title: Films
+      films: true            # every film of the projects above, plus these film-only projects
+      ids:
+        - shargaljuut
   max_pages_per_project: 3
