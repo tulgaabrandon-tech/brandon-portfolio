@@ -58,6 +58,8 @@ adds a big figure, `stats` adds a row of figures under the images, a film with a
 url adds the QR block. Pick per project: `case` (text + mosaic), `wall` (posters
 and content with one caption line), `brands` (several small identities). A
 project with only a film gets `layout: []` and appears on the video page alone.
+An edition can list `projects.groups: [{title, ids}]`: each type of work (Campaigns,
+Branding) then opens with a title page listing its projects.
 The `videos` section (after `selected-work`) lists every film of the chosen
 projects: `films: [{title, url, still}]`, empty screenshot or link slots show as
 Needed in draft. `needed` lists real open asks only (links, files, confirmations).

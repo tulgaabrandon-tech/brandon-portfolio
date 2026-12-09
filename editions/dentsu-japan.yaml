@@ -18,31 +18,31 @@ sections:
   - intro
   - awards
   - showreel
-  - divider                  # section divider (set in the sans; script is only for the slogan word)
   - selected-work
   - videos                   # every film: screenshot, QR, link (right after the branding page)
   - clients
   - how-we-work
   - contact
 
-divider_text: "Selected work"
-
 projects:
   status: [review, approved]
-  ids:                       # campaigns and content first (Pizza Hut leads), then branding, one page each
-    - pizza-hut-crafted-flatzz
-    - mobicom-content
-    - vidan
-    - vidan-save-the-pig
-    - vidan-velvet-heart
-    - apu-dairy
-    - shargaljuut
-    - better-mongolia
-    - pinuta
-    # branding
-    - mobicom-30
-    - hairan
-    - milkman
-    - school-no-3
-    - brand-identities
+  groups:                    # each type of work opens with its own title page
+    - title: Campaigns
+      ids:                   # Pizza Hut leads (CEO brief)
+        - pizza-hut-crafted-flatzz
+        - mobicom-content
+        - vidan
+        - vidan-save-the-pig
+        - vidan-velvet-heart
+        - apu-dairy
+        - shargaljuut          # film only: shown on the Films page
+        - better-mongolia
+    - title: Branding
+      ids:                   # one page each
+        - mobicom-30
+        - hairan
+        - milkman
+        - pinuta
+        - school-no-3
+        - brand-identities
   max_pages_per_project: 3

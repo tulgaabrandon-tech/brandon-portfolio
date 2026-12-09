@@ -436,8 +436,16 @@
   ground("black")
   at(M, M, logo("lockup", variant: "redwhite", height: 14mm))
   // Script is reserved for the slogan word: section titles stay in the sans display cut.
-  at(M, H - M - 40mm, block(width: W - 2 * M, display(p.text, size: 72pt, fill: white)))
+  at(M, H - M - 40mm, block(width: span(8), display(p.text, size: 72pt, fill: white)))
   at(M, H - M - 52mm, line(length: span(1), stroke: 2pt + red))
+  if get(p, "no") != none { at(M, H - M - 60mm, num(size: 9pt, weight: 700, fill: red, p.no)) }
+  // what this part holds, in order: a contents line for the reader
+  let names = get(p, "names", d: none)
+  if names != none and names.len() > 0 {
+    at(cx(10), H - M - 52mm, block(width: span(3), {
+      for nm in names { text(font: sans, size: 9pt, weight: 500, fill: white, nm); linebreak() }
+    }))
+  }
   folio(fill: white)
 }
 

@@ -85,7 +85,8 @@ def section_pages(edition, agency, clients, labels, lang, warnings, today, fmt=N
                 continue
             pages.append({"layout": "capabilities", "label": labels["capabilities"], "items": items})
         elif s == "selected-work":
-            if "divider" not in edition["sections"]:   # the divider already opens the work
+            if "divider" not in edition["sections"] and not edition["projects"].get("groups"):
+                # the divider, or the group title pages, already open the work
                 n_section += 1
                 pages.append({"layout": "section", "no": f"{n_section:02d}",
                               "title": labels["selected_work"], "ground": "red"})
@@ -203,6 +204,8 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
             pages.append(page)
             continue
         n = 0
+        group_of = {i: grp for grp in edition["projects"].get("groups") or [] for i in grp["ids"]}
+        opened = set()
         for p in chosen:
             derived = {}
             for entry in p.images():
@@ -223,6 +226,13 @@ def build(edition_path: str, run_qa: bool = True) -> Path:
             got = plan.plan_project(p, derived, f"{n + 1:02d}", lang, labels,
                                     edition["projects"].get("max_pages_per_project") or 8, fmt)
             if got:          # a project with only a film appears on the video page alone
+                grp = group_of.get(p.id)
+                if grp and grp["title"] not in opened:   # title page for each type of work
+                    opened.add(grp["title"])
+                    names = [text(q.data.get("name"), lang) for q in chosen
+                             if group_of.get(q.id) is grp and q.data.get("layout") != []]
+                    pages.append({"layout": "divider", "text": grp["title"],
+                                  "no": f"{len(opened):02d}", "names": names})
                 n += 1
                 pages += got
 

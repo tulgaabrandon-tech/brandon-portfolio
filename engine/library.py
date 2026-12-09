@@ -134,7 +134,7 @@ def select_projects(edition: dict, projects: list[Project]) -> list[Project]:
     if not edition.get("include_examples"):
         allowed.discard("example")
         projects = [p for p in projects if not p.id.startswith("_")]
-    ids = sel.get("ids") or []
+    ids = sel.get("ids") or [i for grp in sel.get("groups") or [] for i in grp["ids"]]
     if ids:
         by_id = {p.id: p for p in projects}
         missing = [i for i in ids if i not in by_id]
