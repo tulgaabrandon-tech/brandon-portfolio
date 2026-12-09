@@ -1,7 +1,7 @@
 # BrandOn portfolio system: Phase 1 and 2 proposal
 
-Status: waiting for approval of the creative direction. Nothing beyond the
-samples and the font build is implemented yet.
+Status: **Direction C, "Volume", approved on 9 December 2026.** Detailed
+customisation deferred. The sections below are the original proposal.
 
 ## 1. Discovery
 

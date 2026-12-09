@@ -1,0 +1,14 @@
+# Copy to client-<name>.yaml for a client-specific presentation.
+title: Selected work
+prepared_for: null           # e.g. "Client name": shown on the cover
+language: en
+format: landscape-3x2
+quality: screen
+cover: black
+numbering: true
+include_examples: false
+sections: [cover, intro, capabilities, selected-work, contact]
+projects:
+  status: [approved]
+  ids: []                    # pick projects in the order to show them
+  max_pages_per_project: 5

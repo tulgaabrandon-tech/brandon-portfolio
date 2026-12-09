@@ -1,0 +1,13 @@
+# Short introductory portfolio: the strongest work, a few pages each.
+title: Portfolio
+language: en
+format: landscape-3x2
+quality: screen
+cover: red
+numbering: true
+include_examples: false
+sections: [cover, intro, selected-work, contact]
+projects:
+  status: [approved]
+  max_projects: 6
+  max_pages_per_project: 3

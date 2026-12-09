@@ -1,0 +1,60 @@
+# Interface words printed in the portfolio, per language.
+# Mongolian must read as written natively. Edit here, never in templates.
+en:
+  about: About
+  capabilities: Capabilities
+  selected_work: Selected work
+  clients: Clients
+  contact: Contact
+  prepared_for: Prepared for
+  client: Client
+  year: Year
+  category: Category
+  services: Services
+  credits: Credits
+  web: Web
+  email: Email
+  phone: Phone
+  address: Address
+  city: City
+  categories:
+    branding: Branding
+    identity: Brand identity
+    logo: Logo
+    campaign: Campaign
+    advertising: Advertising
+    photography: Photography
+    video: Video
+    content: Content
+    web: Web
+    packaging: Packaging
+    other: Other
+mn:
+  about: Бидний тухай
+  capabilities: Үйлчилгээ
+  selected_work: Сонгосон бүтээлүүд
+  clients: Харилцагчид
+  contact: Холбоо барих
+  prepared_for: Зориулав
+  client: Захиалагч
+  year: Он
+  category: Төрөл
+  services: Үйлчилгээ
+  credits: Баг
+  web: Вэб
+  email: И-мэйл
+  phone: Утас
+  address: Хаяг
+  city: Хот
+  categories:
+    branding: Брэндинг
+    identity: Брэнд айдентити
+    logo: Лого
+    campaign: Кампанит ажил
+    advertising: Сурталчилгаа
+    photography: Гэрэл зураг
+    video: Видео
+    content: Контент
+    web: Вэб
+    packaging: Сав баглаа боодол
+    other: Бусад

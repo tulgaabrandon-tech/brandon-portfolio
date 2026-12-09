@@ -1,0 +1,31 @@
+# EXAMPLE PROJECT. Placeholder images and text, used to test layouts.
+# It only appears in editions with `include_examples: true` (editions/demo.yaml).
+
+name: { en: "Example project", mn: "Жишээ төсөл" }
+client: "Example client"
+year: null                       # unknown stays null; never guessed
+category: branding               # branding | identity | logo | campaign | advertising | photography | video | content | web | packaging | other
+services: [Strategy, Identity, Art direction]
+summary:
+  en: "One or two sentences that say what the work is. Written only from approved information."
+  mn: "Төслийн товч тайлбар энд орно. Зөвхөн баталгаажсан мэдээлэлд тулгуурлан бичнэ."
+description:
+  en: "The extended description goes here when a project needs a narrative: the brief, the idea and the result, in a few short paragraphs."
+  mn: null
+credits:
+  - { role: "Creative direction", name: "Name" }
+cover: assets/land-b.jpg
+gallery:
+  - { file: assets/port-a.jpg }
+  - { file: assets/port-b.jpg }
+  - { file: assets/wide.jpg, caption: { en: "A caption for one image." } }
+  - { file: assets/sq-a.jpg }
+  - { file: assets/sq-b.jpg }
+  - { file: assets/tall.jpg }
+  - { file: assets/land-a.jpg }
+video: []                        # [{ url: ..., caption: ... }]
+source_pdf: null
+priority: 50                     # higher comes first
+status: example                  # draft | review | approved | archived | example
+tags: []
+layout: auto                     # or a list of pages, see docs/WORKFLOW.md

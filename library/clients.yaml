@@ -1,0 +1,4 @@
+# Client list for the Clients page. Only real, approved clients.
+# name: as the client wants to be written; logo: optional path under library/clients/
+# show: false hides a client from every edition (e.g. under NDA).
+clients: []

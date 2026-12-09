@@ -1,0 +1,104 @@
+// BrandOn portfolio: shared design system (Volume direction).
+// Reads design tokens and the build data. No content lives here.
+
+#let T = yaml("/design/tokens.yaml")
+#let D = json(sys.inputs.at("data", default: "/build/demo/data.json"))
+#let F = D.format
+
+// ---- Colour --------------------------------------------------------------
+#let red = rgb(T.colour.red)
+#let ink = rgb(T.colour.ink)
+#let grey = rgb(T.colour.grey)
+#let mid = rgb(T.colour.mid)
+#let rule = rgb(T.colour.rule)
+#let white = rgb(T.colour.white)
+#let grounds = (red: red, black: ink, white: white)
+#let on(ground) = if ground == "white" { ink } else { white }
+
+// ---- Geometry: trim box, bleed, 12-column grid -----------------------------
+#let W = F.width_mm * 1mm
+#let H = F.height_mm * 1mm
+#let B = F.bleed_mm * 1mm
+#let M = F.margin_mm * 1mm
+#let G = F.gutter_mm * 1mm
+#let NC = F.columns
+#let COLW = (W - 2 * M - (NC - 1) * G) / NC
+#let cx(n) = M + n * (COLW + G)
+#let span(n) = n * COLW + (n - 1) * G
+// size relative to page height, so other formats scale
+#let rel(f) = H * f
+
+// Place in trim coordinates (the bleed offset is added here).
+#let at(x, y, body) = place(top + left, dx: B + x, dy: B + y, body)
+// A rectangle that runs into the bleed when it touches a trim edge.
+#let bleed-box(x, y, w, h) = {
+  let x0 = if x <= 0mm { -B } else { x }
+  let y0 = if y <= 0mm { -B } else { y }
+  let x1 = if x + w >= W { W + B } else { x + w }
+  let y1 = if y + h >= H { H + B } else { y + h }
+  (x0, y0, x1 - x0, y1 - y0)
+}
+
+// ---- Type ---------------------------------------------------------------------
+#let sans = T.type.family
+#let sharp = T.type.family_sharp
+// "\n" in a text field is a deliberate line break.
+#let lines(t) = if type(t) == str { t.split("\n").join(linebreak()) } else { t }
+#let display(t, size: 60pt, fill: ink, weight: 900, leading: 0.24em) = text(
+  font: sans, size: size, weight: weight, fill: fill, tracking: -0.03em)[#set par(leading: leading); #lines(t)]
+#let body(t, size: 9.5pt, fill: ink, weight: 300) = text(
+  font: sans, size: size, weight: weight, fill: fill)[#set par(leading: 0.6em, spacing: 1.1em); #t]
+// paragraphs from a list of strings
+#let paras(list) = list.map(x => [#x]).join(parbreak())
+#let label(t, fill: ink) = text(font: sans, size: 6.5pt, weight: 600, tracking: 0.02em, fill: fill, t)
+#let num(t, size: 8pt, weight: 700, fill: ink) = text(font: sharp, size: size, weight: weight,
+  fill: fill, number-type: "lining", number-width: "tabular", t)
+
+// ---- QA instrumentation ----------------------------------------------------------
+// Every image and text frame leaves a <qa> record; engine/qa.py reads them.
+#let qa(rec) = context [#metadata(rec + (page: here().page())) <qa>]
+
+// Text frame that reports overflow instead of silently running past its box.
+#let frame(w, h, content, id: "text") = context {
+  let need = measure(block(width: w, content)).height
+  if need > h + 0.5pt {
+    qa((kind: "overflow", id: id, need_mm: need / 1mm, have_mm: h / 1mm))
+  }
+  block(width: w, height: h, content)
+}
+
+// Image in a frame. fit: cover (fills, may crop) | contain (whole image).
+#let img(im, w, h, fit: "cover", id: "image") = {
+  qa((kind: "image", id: id, src: im.src, px_w: im.w, px_h: im.h,
+      frame_w_mm: w / 1mm, frame_h_mm: h / 1mm, fit: fit))
+  box(width: w, height: h, clip: true, {
+    image(im.src, width: w, height: h, fit: fit)
+    if im.at("placeholder", default: false) {
+      place(top + right, dx: -7mm, dy: 7mm, text(font: sans, size: 5.5pt, weight: 600,
+        fill: white.transparentize(25%), tracking: 0.04em)[PLACEHOLDER IMAGE])
+    }
+  })
+}
+// Image placed on the trim grid, extended into the bleed at trim edges.
+#let img-at(im, x, y, w, h, fit: "cover", id: "image") = {
+  let (bx, by, bw, bh) = bleed-box(x, y, w, h)
+  at(bx, by, img(im, bw, bh, fit: fit, id: id))
+}
+
+#let ground(name) = at(-B, -B, rect(width: W + 2 * B, height: H + 2 * B, fill: grounds.at(name)))
+
+// ---- Brand artwork ------------------------------------------------------------------
+// kind: mark | logotype | lockup; variant: original | white | black | red
+#let logo(kind, variant: "original", height: 8mm) = image(
+  "/brand/logo/" + kind + "-" + variant + ".svg", height: height)
+
+// ---- Running elements ----------------------------------------------------------------
+#let folio(fill: ink, running: none) = context {
+  if D.numbering {
+    let n = counter(page).get().first()
+    at(W - M - 20mm, H - 8.5mm, box(width: 20mm, align(right, num(size: 6.5pt, weight: 600, fill: fill, str(n)))))
+  }
+  if running != none {
+    at(M, H - 8.5mm, label(fill: fill, running))
+  }
+}

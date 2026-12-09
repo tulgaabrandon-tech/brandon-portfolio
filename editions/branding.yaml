@@ -1,0 +1,13 @@
+# Branding-only portfolio.
+title: Branding
+language: en
+format: landscape-3x2
+quality: screen
+cover: black
+numbering: true
+include_examples: false
+sections: [cover, intro, selected-work, clients, contact]
+projects:
+  status: [approved]
+  categories: [branding, identity, logo, packaging]
+  max_pages_per_project: 6

@@ -1,0 +1,81 @@
+# BrandOn portfolio
+
+Permanent PDF portfolio production system for BrandOn Creative House
+(Ulaanbaatar). One project library, many editions, generated with Typst.
+This is a publishing system maintained over years, not a one-off document.
+
+## Non-negotiable rules
+
+- **Never fabricate.** No invented clients, dates, results, statistics, credits,
+  awards, services or descriptions. Missing stays missing (null) and is listed in
+  the project's `notes.md`. Ask the user.
+- **Approval:** only `status: approved` projects reach client-facing editions.
+  You may move a project to `review`; only the user approves.
+- **Typeface:** Geologica only (built from `assets/fonts/geologica/Geologica-VF.ttf`).
+  No other font anywhere.
+- **Brand:** `brand/BRAND.md` is the authority (red `#DA1F34`, black, white; logo
+  files in `brand/logo/`). Do not invent brand elements.
+- **Copy:** never use em dashes; use colons, commas or periods. Mongolian must read
+  as written natively, not translated. Mongolian Cyrillic needs Өө Үү: QA checks it.
+- **No content in templates.** Text and images live in `library/`; templates only arrange.
+- **Preserve originals.** Never edit files in `library/projects/*/source/`.
+- **Inspect, don't assume.** After every build, read `build/<edition>/qa.md` and look
+  at `build/<edition>/contact.png` (and single pages at higher resolution when
+  something looks off). Fix and rebuild until it looks right.
+
+## Design direction
+
+Direction C, "Volume", approved December 2026: black grounds, full-bleed images,
+Geologica Black at poster scale, red fields for cover, section openers and contact,
+the mark at giant scale cropped by the page edge. Keep this language for revisions
+unless the user asks for a redesign. Earlier explorations are in `explorations/`
+(history only, not used by the build).
+
+## Commands
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
+.venv/bin/python -m engine.build editions/full.yaml                  # build + QA
+.venv/bin/python -m engine.build editions/demo.yaml                  # all layouts, example project
+.venv/bin/python -m engine.ingest <files or folders> --id <id> [--name "Title"]
+.venv/bin/python -m engine.extract_logo                              # re-extract logo from brandbook
+```
+
+## Map
+
+| Path | What |
+| --- | --- |
+| `library/agency.yaml` | intro, slogan, capabilities, contact |
+| `library/clients.yaml` | client list |
+| `library/labels.yaml` | printed interface words, en and mn |
+| `library/projects/<id>/` | `project.yaml`, `source/`, `assets/`, `notes.md` |
+| `editions/*.yaml` | output configurations |
+| `design/tokens.yaml` | colours, type, page formats, grid |
+| `templates/` | `lib.typ` (system), `layouts.typ` (pages), `main.typ` (entry) |
+| `engine/` | `build`, `plan`, `images`, `qa`, `ingest`, `library`, `fonts`, `extract_logo` |
+| `build/` | generated (ignored): fonts, images, data.json, page renders, QA |
+| `output/` | finished PDFs (ignored by git) |
+
+## Adding a project (the usual job)
+
+1. Ingest: `engine.ingest <material> --id <year>-<client>-<project>`.
+2. Read everything: `notes.md` (extracted text, inventory), the PDF page renders in
+   `build/ingest/<id>/pages/`, the asset sheet `build/ingest/<id>/assets.png`, and
+   look at the images themselves.
+3. Curate: pick the cover (strong landscape) and gallery order in `project.yaml`;
+   remove weak or duplicate images from the gallery (keep the files). Mark logos and
+   artwork that must not be cropped with `fit: contain` (and `ground: white|black|red`).
+4. Fill fields only from the material or from the user. Write `summary` (1 to 2
+   sentences) and, if the work needs it, `description`. List open questions in
+   `notes.md`.
+5. Set `status: review`, build `editions/demo.yaml` or a test edition that includes
+   `review`, inspect, and ask the user to approve the text and selection.
+6. When approved: `status: approved`. Do not rebuild or restructure other projects.
+
+## Changing design
+
+- Global look: `design/tokens.yaml` first; layouts in `templates/layouts.typ`.
+- New layout: add a function in `layouts.typ`, register it in `LAYOUTS`, teach
+  `engine/plan.py` when to use it, and use `img()` / `frame()` so QA can see it.
+- Brandbook update: replace `brand/source/`, re-run `engine.extract_logo` (or drop in
+  master logo files), update `brand/BRAND.md` and the tokens.

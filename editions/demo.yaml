@@ -1,0 +1,12 @@
+# Test edition: includes the example project so every layout can be checked.
+title: Portfolio
+language: en
+format: landscape-3x2
+quality: screen
+cover: red
+numbering: true
+include_examples: true
+sections: [cover, intro, capabilities, selected-work, clients, contact, closing]
+projects:
+  status: [approved, example]
+  max_pages_per_project: 10

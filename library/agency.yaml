@@ -1,0 +1,46 @@
+# Agency information. Single source for intro, capabilities, about and contact.
+# Text fields take {en: ..., mn: ...}. Leave a language empty rather than guess.
+# Every field records where it came from in `sources`.
+
+name: BrandOn Creative House
+city: { en: "Ulaanbaatar, Mongolia", mn: "Улаанбаатар, Монгол Улс" }
+
+slogan:
+  en: "Creativity thrives only in freedom."
+  mn: null            # no approved Mongolian version yet
+# Same slogan with the line breaks used on large layouts (cover), as on the
+# brandbook's tote bag. "\n" marks a break.
+slogan_display:
+  en: "Creativity\nthrives\nonly in\nfreedom."
+  mn: null
+
+intro:
+  headline:
+    en: "Creativity thrives only in freedom."
+    mn: null
+  body:
+    en:
+      - "BrandOn Creative House is a creative agency founded in 2019 by three friends who wanted to create and distribute beautiful things without being confined by traditional work hours. The agency operates with an emphasis on freedom, allowing its team to work flexibly while focusing on delivering high-quality results."
+      - "As of 2025, BrandOn Creative House has grown into an 8-person team, attracting the right talent and clients through its philosophy of creativity without force. The agency values beautiful execution and works with brands that align with its vision of quality and innovation."
+    mn: null
+
+capabilities:
+  - { en: "Branding", mn: null }
+  - { en: "Creative campaigns", mn: null }
+  - { en: "Advertising", mn: null }
+  - { en: "Content production", mn: null }
+  - { en: "Photography", mn: null }
+  - { en: "Video", mn: null }
+
+contact:
+  website: brand-on.mn
+  email: null         # letterhead mockup shows contact@brand-on.mn: confirm before use
+  phone: null         # letterhead mockup shows +976 9907 5821: confirm before use
+  address: null
+  social: []
+
+sources:
+  slogan: brandbook p7
+  intro: brandbook p9 (About text)
+  capabilities: project brief, December 2026 (services list, needs approval)
+  website: brandbook p10-17

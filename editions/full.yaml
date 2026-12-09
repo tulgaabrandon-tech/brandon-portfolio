@@ -1,0 +1,25 @@
+# Full agency credentials portfolio.
+title: Portfolio
+language: en                 # en | mn
+format: landscape-3x2        # a format from design/tokens.yaml
+quality: screen              # screen (150 ppi, smaller file) | print (300 ppi, bleed)
+cover: red                   # red | black
+numbering: true
+include_examples: false
+
+sections:                    # order of the document; remove a line to drop a section
+  - cover
+  - intro
+  - capabilities
+  - selected-work            # section opener followed by the projects
+  - clients
+  - contact
+  - closing
+
+projects:
+  status: [approved]
+  categories: []             # empty means all
+  ids: []                    # explicit list overrides filters and order
+  exclude: []
+  max_projects: null
+  max_pages_per_project: 8
