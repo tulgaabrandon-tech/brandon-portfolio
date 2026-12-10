@@ -33,11 +33,17 @@ films:
   # The CEO brief's example link was https://www.facebook.com/reel/2397298267418369
 needed: []
 cover: assets/film-still.jpg
-gallery:
-  - assets/film-still.jpg
+gallery:            # campaign visuals from the agency, Dec 2026
+  - assets/why-velvet-heart.jpg
+  - assets/v-heart.jpg
+  - assets/character-boy.jpg
+  - assets/character-girl.jpg
+  - assets/logo-red.jpg
+  - assets/banner.jpg
+  - assets/logo.jpg
 source_pdf: null
 priority: 88
 status: review
 layout:
   - layout: case
-    images: [assets/film-still.jpg]
+    images: [assets/film-still.jpg, assets/why-velvet-heart.jpg, assets/character-boy.jpg, assets/v-heart.jpg, assets/logo-red.jpg]
