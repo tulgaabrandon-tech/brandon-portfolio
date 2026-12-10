@@ -216,6 +216,7 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
                     "area": {"x": x, "y": y, "w": w, "h": h - band},
                     "stats": stats, "stats_needed": stats_needed,
                     "stats_y": (max(t["y"] + t["h"] for t in tiles) if tiles else y + h - band) + 6 if band else None,
+                    "stats_x": min(t["x"] for t in tiles) if tiles else x,
                     "highlight": {"figure": hl["figure"], "label": text(hl["label"], lang)} if hl else None,
                     "film": page_film}
             if campaign:

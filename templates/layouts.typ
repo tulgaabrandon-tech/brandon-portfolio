@@ -317,9 +317,11 @@
   if stats.len() > 0 {
     let a = p.area
     let n = stats.len()
-    let cw = (a.w * 1mm - G * (n - 1)) / n
+    let sx = get(p, "stats_x", d: a.x) * 1mm          // numbers line up with the images
+    let sw = a.x * 1mm + a.w * 1mm - sx
+    let cw = (sw - G * (n - 1)) / n
     for (i, st) in stats.enumerate() {
-      at(a.x * 1mm + i * (cw + G), p.stats_y * 1mm, block(width: cw, {
+      at(sx + i * (cw + G), p.stats_y * 1mm, block(width: cw, {
         if st.label == none {
           num(size: 26pt, weight: 900, fill: rgb("#D9D7D2"), st.figure)
           v(1mm, weak: true)

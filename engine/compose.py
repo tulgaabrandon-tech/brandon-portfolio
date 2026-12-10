@@ -229,7 +229,7 @@ def bento(images: list[dict], x: float, y: float, w: float, h: float, gap: float
 # Every image keeps its whole frame. Images are joined in rows and columns (a guillotine
 # tree) with one gutter; for each tree the exact size follows from the image shapes, so
 # nothing is cut. Of all trees, the one that fills the area best wins, with a clear hero.
-# The block starts at the top-left of the area (title line and text gutter).
+# The block hangs from the top-right corner of the area (title line, right margin).
 def _trees(ids: tuple, ar: list, g: float, memo: dict):
     """All guillotine trees over ids in this order. Each: (p, q, tree), width = p * height + q."""
     if ids in memo:
@@ -314,7 +314,11 @@ def collage(images: list[dict], x: float, y: float, w: float, h: float, gap: flo
                     best = (score, tiles)
             if n == 1:
                 break
+    # flush right: the block hangs from the top-right corner of the area; any spare
+    # width opens up between the text and the images, not at the page edge
+    used_w = max(tx + tw for _, tx, _, tw, _ in best[1])
+    dx = w - used_w
     out = []
     for i, tx, ty, tw, th in sorted(best[1]):
-        out.append({"image": images[i], "x": x + tx, "y": y + ty, "w": tw, "h": th})
+        out.append({"image": images[i], "x": x + dx + tx, "y": y + ty, "w": tw, "h": th})
     return out

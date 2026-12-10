@@ -159,9 +159,9 @@ Case and wall pages lay images out as a crop-free collage (`engine/compose.py`,
 
 1. **No image is cut.** Images are joined in rows and columns; each image keeps
    its whole frame and the sizes follow from the image shapes.
-2. The block starts at the top-left of the image area (the title line and the
-   text gutter) and is chosen to fill as much of the area as possible, so images
-   never float in the middle.
+2. The block hangs from the top-right corner of the image area (title line, right
+   margin) and is chosen to fill as much of the area as possible. Spare width
+   opens between the text and the images, never at the page edge.
 3. One gutter (4 mm) between every image, one corner radius (2.5 mm) on every tile.
 4. One hero: the first image in `images:` is clearly the largest (put the
    strongest image first). Nothing is too small to read.
