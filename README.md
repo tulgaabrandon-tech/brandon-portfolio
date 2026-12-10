@@ -16,3 +16,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - Design exploration and decisions: `docs/PROPOSAL.md`, `explorations/`
 
 Geologica and Mrs Saint Delafield are licensed under the SIL Open Font License 1.1 (`OFL.txt` beside each font).
+
+## Run it on your own computer
+
+1. Install Python 3.11 or newer from python.org (on Windows tick "Add to PATH").
+2. Download the repository (GitHub: Code, Download ZIP, or `git clone`).
+3. Put the font files in place (they are not in the repository): Gramatika Trial
+   `.otf` files in `assets/fonts/gramatika/`, `AngersScript.ttf` in
+   `assets/fonts/angers-script/`.
+4. Double-click `preview.bat` (Windows) or `preview.command` (Mac). The first run
+   installs everything; then the PDF builds and opens in your browser.
