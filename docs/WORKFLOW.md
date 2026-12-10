@@ -151,3 +151,21 @@ mean the pages look right.
 Commit after each meaningful change (new project, design change, new edition).
 Finished PDFs in `output/` are not committed; keep distributed versions elsewhere or
 attach them to a tagged release.
+
+## Image layout (bento)
+
+Case and wall pages lay images out as a bento (`engine/compose.py`, `bento()`):
+
+1. Cells sit on the page's 12-column grid (case pages use columns 5 to 12) and a
+   row grid of the same module size. Nothing sits between grid lines.
+2. The cells fill the whole image area, margin to margin. No floating images.
+3. One gutter (4 mm) between every cell, one corner radius (2.5 mm) on every tile.
+4. One hero: the first image in `images:` gets the single largest cell, clearly
+   larger than the next one (put the strongest image first).
+5. Sizes vary for hierarchy; every cell is at least 2 x 2 modules.
+6. Images fill their cell; the layout is chosen from every possible split of the
+   grid so cell shapes match image shapes and crops stay small. QA warns above
+   25% crop: if a crop cuts something important, reorder `images:` or drop one.
+
+Campaign case pages also keep a row of result numbers (`stats:`) under the bento;
+until the numbers arrive the draft shows empty slots.

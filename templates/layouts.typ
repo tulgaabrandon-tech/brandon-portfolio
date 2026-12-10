@@ -301,7 +301,7 @@
         text(font: sans, size: 7.5pt, weight: 700, fill: red, b.label)
         v(1.4mm, weak: true)
         if b.key == "result" and hl != none { highlight-block }
-        body(size: 9.5pt, weight: 400, b.text)
+        if b.text != none { body(size: 9.5pt, weight: 400, b.text) } else if D.draft { needed(lower(b.label)) }
         v(3.4mm, weak: true)
       }
       if hl != none and not p.blocks.any(b => b.key == "result") { highlight-block }
@@ -310,15 +310,25 @@
   if has-film { at(M, H - M - 19mm, block(width: case-text-w, film-block(p.film))) }
   for (i, t) in p.tiles.enumerate() { tile(t, id: "case tile " + str(i + 1)) }
   let stats = get(p, "stats", d: ())
+  if stats.len() == 0 and get(p, "stats_needed", d: false) and D.draft {
+    // the numbers row, waiting for its figures
+    stats = range(4).map(_ => (figure: "00", label: none))
+  }
   if stats.len() > 0 {
     let a = p.area
     let n = stats.len()
     let cw = (a.w * 1mm - G * (n - 1)) / n
     for (i, st) in stats.enumerate() {
       at(a.x * 1mm + i * (cw + G), p.stats_y * 1mm, block(width: cw, {
-        num(size: 26pt, weight: 900, fill: red, st.figure)
-        v(1mm, weak: true)
-        body(size: 8.5pt, weight: 500, st.label)
+        if st.label == none {
+          num(size: 26pt, weight: 900, fill: rgb("#D9D7D2"), st.figure)
+          v(1mm, weak: true)
+          needed("number")
+        } else {
+          num(size: 26pt, weight: 900, fill: red, st.figure)
+          v(1mm, weak: true)
+          body(size: 8.5pt, weight: 500, st.label)
+        }
       }))
     }
   }
@@ -341,10 +351,10 @@
     let x = M + calc.rem(i, cols) * (cw + G * 2)
     let y = y0 + calc.floor(i / cols) * rh
     let shot = if vd.still != none {
-      let s = img(vd.still, sw, sh, fit: "cover", id: "video " + str(i + 1))
+      let s = img(vd.still, sw, sh, fit: "cover", id: "video " + str(i + 1), radius: tile-radius)
       if vd.url != none { link(vd.url, { s; place(center + horizon, play-icon(d: 12mm)) }) } else { s }
     } else {
-      rect(width: sw, height: sh, fill: rgb("#F2F1EE"), stroke: none,
+      rect(width: sw, height: sh, fill: rgb("#F2F1EE"), stroke: none, radius: tile-radius,
         align(center + horizon, if D.draft { needed(D.labels.screenshot) }))
     }
     at(x, y, shot)

@@ -132,3 +132,94 @@ def film(entry: dict | None, title: str | None) -> dict | None:
     url = entry.get("url")
     return {"title": title, "url": url, "short": short_url(url) if url else None,
             "qr": qr(url) if url else None}
+
+
+# ---- Bento ----------------------------------------------------------------------------
+# A bento is a modular grid used with intent (see docs/WORKFLOW.md, "Image layout"):
+#   1. cells sit on the page's own column grid and a matching row grid, never in between
+#   2. the cells fill the whole image area: one outer rectangle, no floating gaps
+#   3. one uniform gutter between all cells
+#   4. one hero: the first image gets the single largest cell
+#   5. varied sizes for hierarchy, but every cell at least 2 x 2 modules
+#   6. images fill their cell (cover); cells are matched to image shapes so crops stay small
+MIN_SPAN = 2
+
+
+def _parts(c: int, r: int, n: int, memo: dict) -> list[tuple]:
+    """Every guillotine split of a c x r module box into n cells, as (x, y, w, h) tuples."""
+    key = (c, r, n)
+    if key in memo:
+        return memo[key]
+    out = []
+    if n == 1:
+        out.append(((0, 0, c, r),))
+    else:
+        for k in range(1, n):
+            for cut in range(MIN_SPAN, c - MIN_SPAN + 1):          # vertical cut
+                if cut * r < k * MIN_SPAN * MIN_SPAN or (c - cut) * r < (n - k) * MIN_SPAN * MIN_SPAN:
+                    continue
+                for a in _parts(cut, r, k, memo):
+                    for b in _parts(c - cut, r, n - k, memo):
+                        out.append(a + tuple((x + cut, y, w, h) for x, y, w, h in b))
+            for cut in range(MIN_SPAN, r - MIN_SPAN + 1):          # horizontal cut
+                if c * cut < k * MIN_SPAN * MIN_SPAN or c * (r - cut) < (n - k) * MIN_SPAN * MIN_SPAN:
+                    continue
+                for a in _parts(c, cut, k, memo):
+                    for b in _parts(c, r - cut, n - k, memo):
+                        out.append(a + tuple((x, y + cut, w, h) for x, y, w, h in b))
+        out = list(dict.fromkeys(tuple(sorted(p)) for p in out))
+    memo[key] = out
+    return out
+
+
+def bento(images: list[dict], x: float, y: float, w: float, h: float, gap: float,
+          cols: int, unit_w: float) -> list[dict]:
+    """Tiles for images on a cols x rows module grid that fills x, y, w, h exactly."""
+    if not images:
+        return []
+    images = images[:8]
+    rows = max(MIN_SPAN, round((h + gap) / (unit_w + gap)))
+    uh = (h - (rows - 1) * gap) / rows
+    n = len(images)
+    ar = [im["w"] / im["h"] for im in images]
+    best = None
+    memo: dict = {}
+    while n >= 1:
+        cand = _parts(cols, rows, n, memo)
+        if cand:
+            break
+        n -= 1                                   # too many images for the grid: drop the last
+    import math
+    for part in cand:
+        cells = [(cx, cy, cw, ch, cw * unit_w + (cw - 1) * gap, ch * uh + (ch - 1) * gap) for cx, cy, cw, ch in part]
+        areas = [c[4] * c[5] for c in cells]
+        order = sorted(range(n), key=lambda i: -areas[i])
+        hero = order[0]
+        pen = 0.0
+        if n >= 3:
+            share = areas[hero] / sum(areas)
+            if len(order) > 1 and areas[order[1]] > 0.6 * areas[hero]:
+                pen += 0.5                      # no clear hero: the hero is clearly the largest
+            if share < 0.3:
+                pen += (0.3 - share) * 2
+        if n >= 4 and len({(c[2], c[3]) for c in cells}) == 1:
+            pen += 0.2                          # all the same size: a plain grid, not a bento
+        rest = [i for i in range(n) if i != hero]
+        # match remaining images to remaining cells by aspect ratio (rank order is optimal)
+        rest_cells = sorted(rest, key=lambda i: cells[i][4] / cells[i][5])
+        rest_imgs = sorted(range(1, n), key=lambda j: ar[j])
+        assign = {hero: 0, **{ci: ij for ci, ij in zip(rest_cells, rest_imgs)}}
+        crops = []
+        for ci, ij in assign.items():
+            ca = cells[ci][4] / cells[ci][5]
+            crops.append(1 - min(ar[ij] / ca, ca / ar[ij]))
+        cost = sum(crops) / n + 2.5 * max(0, max(crops) - 0.3) + 1.5 * crops[0] * (crops[0] > 0.2) + pen
+        if best is None or cost < best[0]:
+            best = (cost, cells, assign)
+    _, cells, assign = best
+    out = []
+    for ci, ij in sorted(assign.items(), key=lambda kv: kv[1]):
+        cx, cy, cw, ch, pw, ph = cells[ci]
+        out.append({"image": images[ij], "x": x + cx * (unit_w + gap), "y": y + cy * (uh + gap),
+                    "w": pw, "h": ph})
+    return out

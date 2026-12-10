@@ -70,10 +70,12 @@
 }
 
 // Image in a frame. fit: cover (fills, may crop) | contain (whole image).
-#let img(im, w, h, fit: "cover", id: "image") = {
+// Bento cells: one small corner radius on every image tile.
+#let tile-radius = 2.5mm
+#let img(im, w, h, fit: "cover", id: "image", radius: 0pt) = {
   qa((kind: "image", id: id, src: im.src, px_w: im.w, px_h: im.h,
       frame_w_mm: w / 1mm, frame_h_mm: h / 1mm, fit: fit))
-  box(width: w, height: h, clip: true, {
+  box(width: w, height: h, clip: true, radius: radius, {
     image(im.src, width: w, height: h, fit: fit)
     if im.at("placeholder", default: false) {
       place(top + right, dx: -7mm, dy: 7mm, text(font: sans, size: 5.5pt, weight: 600,
@@ -130,7 +132,7 @@
 // Tile from the planner: {image, x, y, w, h, link?}
 #let tile(t, id: "tile", fit: "cover") = {
   let body = {
-    img(t.image, t.w * 1mm, t.h * 1mm, fit: fit, id: id)
+    img(t.image, t.w * 1mm, t.h * 1mm, fit: fit, id: id, radius: tile-radius)
     if t.at("link", default: none) != none {
       place(center + horizon, play-icon(d: calc.min(t.w, t.h) * 0.22mm))
     }

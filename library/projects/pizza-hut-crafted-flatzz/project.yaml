@@ -8,15 +8,19 @@ category: campaign
 services: null                    # NEEDED: what BrandOn did (campaign idea, key visuals, photography, TVC?)
 year: null
 case:
-  challenge: null                 # NEEDED
-  insight: null                   # NEEDED
+  # challenge and insight drafted from the campaign material (Dec 2026): confirm
+  challenge:
+    en: "Launch Crafted Flatzz, a new flatbread pizza sized for one, into the weekday lunch hour."
+  insight:
+    en: "On a busy workday, lunch is something people fit in around their work, not the other way round."
   idea:
-    en: "Launch campaign for Crafted Flatzz, a new flatbread pizza sized for one, positioned as the perfect lunch for a busy day. Office workers are caught mid-task with a Crafted Flatzz, a hand-drawn arrow points at the pizza, and every piece signs off with 'Pizza, differently'."
-  result: null                    # NEEDED: a number, a client quote or a specific outcome
+    en: "We caught office workers mid-task with a Crafted Flatzz, the perfect lunch for a busy day. A hand-drawn arrow points at the pizza, and every piece signs off with 'Pizza, differently'."
+  result: null
 highlight: null
 films:
   - { title: { en: "Crafted Flatzz TVC" }, url: null, still: null }     # NEEDED: link (brief: [LINK NEEDED])
 needed:
+  - "Confirm the drafted challenge and insight"
   - "Higher resolution posters (current files are 350 to 1050 px wide)"
 cover: assets/hero-lunch.jpg
 gallery:
