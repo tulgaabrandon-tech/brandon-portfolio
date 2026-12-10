@@ -223,3 +223,98 @@ def bento(images: list[dict], x: float, y: float, w: float, h: float, gap: float
         out.append({"image": images[ij], "x": x + cx * (unit_w + gap), "y": y + cy * (uh + gap),
                     "w": pw, "h": ph})
     return out
+
+
+# ---- Collage (no cropping) --------------------------------------------------------------
+# Every image keeps its whole frame. Images are joined in rows and columns (a guillotine
+# tree) with one gutter; for each tree the exact size follows from the image shapes, so
+# nothing is cut. Of all trees, the one that fills the area best wins, with a clear hero.
+# The block starts at the top-left of the area (title line and text gutter).
+def _trees(ids: tuple, ar: list, g: float, memo: dict):
+    """All guillotine trees over ids in this order. Each: (p, q, tree), width = p * height + q."""
+    if ids in memo:
+        return memo[ids]
+    if len(ids) == 1:
+        out = [(ar[ids[0]], 0.0, ids[0])]
+    else:
+        out = []
+        for k in range(1, len(ids)):
+            for p1, q1, t1 in _trees(ids[:k], ar, g, memo):
+                for p2, q2, t2 in _trees(ids[k:], ar, g, memo):
+                    out.append((p1 + p2, q1 + q2 + g, ("row", t1, t2)))          # side by side
+                    p = 1 / (1 / p1 + 1 / p2)
+                    out.append((p, p * (q1 / p1 + q2 / p2 - g), ("col", t1, t2)))  # stacked
+    memo[ids] = out
+    return out
+
+
+def _place(tree, x, y, w, ar, g, out):
+    """Lay a tree out at width w; returns its height."""
+    if isinstance(tree, int):
+        h = w / ar[tree]
+        out.append((tree, x, y, w, h))
+        return h
+    kind, a, b = tree
+    if kind == "col":
+        ha = _place(a, x, y, w, ar, g, out)
+        hb = _place(b, x, y + ha + g, w, ar, g, out)
+        return ha + g + hb
+    # row: both children share one height H; solve from their p, q
+    pa, qa = _pq(a, ar, g)
+    pb, qb = _pq(b, ar, g)
+    H = (w - qa - qb - g) / (pa + pb)
+    wa = pa * H + qa
+    _place(a, x, y, wa, ar, g, out)
+    _place(b, x + wa + g, y, w - wa - g, ar, g, out)
+    return H
+
+
+def _pq(tree, ar, g):
+    if isinstance(tree, int):
+        return ar[tree], 0.0
+    kind, a, b = tree
+    p1, q1 = _pq(a, ar, g)
+    p2, q2 = _pq(b, ar, g)
+    if kind == "row":
+        return p1 + p2, q1 + q2 + g
+    p = 1 / (1 / p1 + 1 / p2)
+    return p, p * (q1 / p1 + q2 / p2 - g)
+
+
+def collage(images: list[dict], x: float, y: float, w: float, h: float, gap: float) -> list[dict]:
+    if not images:
+        return []
+    images = images[:8]
+    n = len(images)
+    ar = [im["w"] / im["h"] for im in images]
+    rest = list(range(1, n))
+    perms = list(itertools.permutations(rest)) if n <= 6 else [tuple(rest)]
+    best = None
+    for perm in perms:
+        for order in ((0, *perm), (*perm, 0)):            # hero first or last in the tree
+            memo: dict = {}
+            for p, q, tree in _trees(order, ar, gap, memo):
+                H = h if p * h + q <= w else (w - q) / p
+                W = p * H + q
+                if H <= 0 or W <= 0:
+                    continue
+                cover = (W * H) / (w * h)
+                tiles: list = []
+                _place(tree, 0, 0, W, ar, gap, tiles)
+                areas = {i: tw * th for i, _, _, tw, th in tiles}
+                pen = 0.0
+                if n >= 3:
+                    second = max(a for i, a in areas.items() if i != 0)
+                    if areas[0] < 1.3 * second:
+                        pen += 0.25                          # the hero is clearly the largest
+                if min(areas.values()) < 0.03 * w * h:
+                    pen += 0.2                               # nothing too small to read
+                score = cover - pen
+                if best is None or score > best[0]:
+                    best = (score, tiles)
+            if n == 1:
+                break
+    out = []
+    for i, tx, ty, tw, th in sorted(best[1]):
+        out.append({"image": images[i], "x": x + tx, "y": y + ty, "w": tw, "h": th})
+    return out

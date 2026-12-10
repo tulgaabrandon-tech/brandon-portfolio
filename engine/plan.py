@@ -22,7 +22,7 @@ Manual plan: project.yaml `layout:` as a list of pages, e.g.
 """
 from __future__ import annotations
 
-from .compose import Geo, bento, film
+from .compose import Geo, collage, film
 from .library import Project, text
 
 LANDSCAPE, PANORAMA, PORTRAIT = 1.3, 1.9, 0.85
@@ -207,7 +207,7 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
             stats_needed = campaign and not stats
             x, y, w, h = case_area(g)
             band = 28 if (stats or stats_needed) else 0      # numbers row under the images
-            tiles = bento(ims, x, y, w, h - band, g.G, 8, g.colw)
+            tiles = collage(ims, x, y, w, h - band, g.G)
             page_film = f if f and f["url"] else None
             if tiles and page_film:
                 big = max(tiles, key=lambda t: t["w"] * t["h"])
@@ -215,7 +215,7 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
             page = {**head, "layout": "case", "blocks": blocks, "tiles": tiles,
                     "area": {"x": x, "y": y, "w": w, "h": h - band},
                     "stats": stats, "stats_needed": stats_needed,
-                    "stats_y": y + h - band + 6 if band else None,
+                    "stats_y": (max(t["y"] + t["h"] for t in tiles) if tiles else y + h - band) + 6 if band else None,
                     "highlight": {"figure": hl["figure"], "label": text(hl["label"], lang)} if hl else None,
                     "film": page_film}
             if campaign:
@@ -226,7 +226,7 @@ def case_pages(p: Project, images: dict, base: dict, g: Geo, lang: str, labels: 
             pages.append(page)
         elif kind == "wall":
             top = g.M + g.H * 0.17
-            tiles = bento(ims, g.M, top, g.W - 2 * g.M, g.H - top - g.M - 3, g.G, g.NC, g.colw)
+            tiles = collage(ims, g.M, top, g.W - 2 * g.M, g.H - top - g.M - 3, g.G)
             pages.append({**head, "layout": "wall", "caption": text(item.get("caption"), lang),
                           "tiles": tiles})
         elif kind == "brands":

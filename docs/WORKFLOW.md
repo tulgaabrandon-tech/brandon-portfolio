@@ -152,20 +152,24 @@ Commit after each meaningful change (new project, design change, new edition).
 Finished PDFs in `output/` are not committed; keep distributed versions elsewhere or
 attach them to a tagged release.
 
-## Image layout (bento)
+## Image layout
 
-Case and wall pages lay images out as a bento (`engine/compose.py`, `bento()`):
+Case and wall pages lay images out as a crop-free collage (`engine/compose.py`,
+`collage()`), keeping the bento rules that still apply:
 
-1. Cells sit on the page's 12-column grid (case pages use columns 5 to 12) and a
-   row grid of the same module size. Nothing sits between grid lines.
-2. The cells fill the whole image area, margin to margin. No floating images.
-3. One gutter (4 mm) between every cell, one corner radius (2.5 mm) on every tile.
-4. One hero: the first image in `images:` gets the single largest cell, clearly
-   larger than the next one (put the strongest image first).
-5. Sizes vary for hierarchy; every cell is at least 2 x 2 modules.
-6. Images fill their cell; the layout is chosen from every possible split of the
-   grid so cell shapes match image shapes and crops stay small. QA warns above
-   25% crop: if a crop cuts something important, reorder `images:` or drop one.
+1. **No image is cut.** Images are joined in rows and columns; each image keeps
+   its whole frame and the sizes follow from the image shapes.
+2. The block starts at the top-left of the image area (the title line and the
+   text gutter) and is chosen to fill as much of the area as possible, so images
+   never float in the middle.
+3. One gutter (4 mm) between every image, one corner radius (2.5 mm) on every tile.
+4. One hero: the first image in `images:` is clearly the largest (put the
+   strongest image first). Nothing is too small to read.
+5. To change a layout, reorder or drop images in `images:`; the build tries every
+   arrangement and keeps the best one.
+
+`bento()` (cropping to a fixed module grid) is kept for pages that must fill the
+area exactly.
 
 Campaign case pages also keep a row of result numbers (`stats:`) under the bento;
 until the numbers arrive the draft shows empty slots.
